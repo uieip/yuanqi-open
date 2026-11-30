@@ -6,7 +6,7 @@
 
 <head>
     <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-  <link rel="stylesheet" href="/yqvue/test-ui.css">
+    <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>数据表格测试</title>
     <style>
         * {
@@ -168,16 +168,12 @@
                 :display-member="displayMember" :select-value="selectValue" :popover-mode-w="popoverModeW"
                 :popover-mode-h="popoverModeH" :auto-select="autoSelect"></yq-combogrid>
         </div>
-        <h1>获取参数参数</h1>
-        <div>
-            <el-button @click="getTitle">titles</el-button>
-        </div>
-
     </div>
 
     <script>
         const { createApp, ref, computed, watch } = Vue;
-        const { initTheme, yqData, YqCombogrid } = YqwinPlus;
+        const { initTheme,  YqCombogrid, YqWindowApi } = YqwinPlus;
+        // 导入组件
         initTheme();
 
         let dbname = "yqbase"
@@ -215,7 +211,7 @@
 
                     // 响应式数据
                     const isDemo = ref(false)
-                    const ajaxUrl = ref("/_db.html")
+                    const ajaxUrl = ref("/api/ab_test_m.json")
                     const tbname = ref("ab_test_m")
                     const keyId = ref("sid")
                     const bindingKeyId = ref(null)
@@ -343,12 +339,6 @@
                         autoSelect,
                     }
                 },
-                methods: {
-                    getTitle() {
-                        //console.log(this.singleTable.titles())
-                    }
-                }
-
             })
 
             app.use(ElementPlus)
@@ -357,16 +347,7 @@
 
         // 初始化应用
         window.onload = async function () {
-            try {
-                const res = await yqData.dbList()
-                if (res.error === 0 && res.rows && res.rows.length > 0) {
-                    dbname = res.rows[0].name
-                }
-            } catch (error) {
-                console.error('获取数据库列表失败:', error)
-            } finally {
-                initApp()
-            }
+            initApp()
         }
     </script>
 </body>

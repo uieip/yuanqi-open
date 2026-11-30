@@ -337,7 +337,7 @@
     </div>
     <div class="link-card">
       <h2>数据组件</h2>
-      <a href="javascript:toLinkUrl('data-api.html')" class="test-link">api test（local）</a>
+      <a href="javascript:toLinkUrl('data-api.html')" class="test-link">api test</a>
       <a href="javascript:toLinkUrl('data-datagrid-db.html')" class="test-link">datagrid(db)</a>
       <a href="javascript:toLinkUrl('data-datagrid-file.html')" class="test-link">datagrid(file)</a>
       <a href="javascript:toLinkUrl('data-datagrid-html.html')" class="test-link">datagrid(html)</a>
@@ -367,7 +367,8 @@
   </footer>
 
   <script>
-    const linkType = 'umd'
+    const linkType = 'umd';
+    //const linkType = 'test';
     const toLinkUrl = (url) => {
       window.open(`/yqvue/${linkType}/${url}`, '_blank');
     }

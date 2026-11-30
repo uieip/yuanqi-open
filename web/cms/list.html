@@ -4,7 +4,7 @@
 <html>
 
 <head>
-    <uieip type="file" value="inc" src="/cms/inc/pc_head_inc.html"></uieip>   
+    <uieip type="file" value="inc" src="/cms/inc/pc_head_inc.html"></uieip>
     <uieip id="div_title" type="tmpl" value="cms.title"></uieip>
 </head>
 
@@ -39,21 +39,21 @@
                     h_ += '           <img class="media-object" src="' + img_url + '">';
                     h_ += '       </div>';
                     h_ += '       <div class="media-body">';
-                    h_ += '          <div class="item-main"><span class="item-title">'+data.rows[i].title+'</span>';
+                    h_ += '          <div class="item-main"><span class="item-title">' + data.rows[i].title + '</span>';
                     h_ += '          <span class="item-date">' + data.rows[i].time.substring(0, data.rows[i].time.indexOf(" ")) + '</span></div>';
                     h_ += '        </div>';
                     h_ += '      </div>';
                 } else {
                     h_ += '      <div class="item-main">';
-                    h_ += '        <span class="item-title">'+data.rows[i].title+'</span>';
+                    h_ += '        <span class="item-title">' + data.rows[i].title + '</span>';
                     h_ += '        <span class="item-date">' + data.rows[i].time.substring(0, data.rows[i].time.indexOf(" ")) + '</span>';
                     h_ += '      </div>';
                     h_ += '      <div class="item-meta">';
-                    h_ += '        <div class="uieip-tongji-list" data-type="view,like,fav,comment" data-link="'+ data.url + data.rows[i].tid + '.html" style="display: none;">';
-                    h_ += '        <span class="t-view">阅读数量</span><i class="view"></i>';
-                    h_ += '        <span class="like"><i class="bi bi-hand-thumbs-up"></i></span>';
-                    h_ += '        <span class="fav"><i class="bi bi-star"></i></span>';
-                    h_ += '        <span class="comment"><i class="bi bi-chat"></i></span></div>';
+                    h_ += '        <div class="uieip-tongji-list" data-type="view,like,fav,comment" data-link="' + t_url + data.rows[i].tid + '.html" style="display: none;">';
+                    h_ += '        <span class="t-view">阅读数量</span><span class="view"></span>';
+                    h_ += '        <span class="like"><i class="bi bi-hand-thumbs-up"></i><span class="count"></span></span>';
+                    h_ += '        <span class="fav"><i class="bi bi-star"></i><span class="count"></span></span>';
+                    h_ += '        <span class="comment"><i class="bi bi-chat"></i><span class="count"></span></span></div>';
                     h_ += '      </div>';
                 }
 
@@ -83,7 +83,16 @@
                     h_ += `    <li class="page-item disabled"><a class="page-link" href="javascript:void(0);"><i class="bi bi-chevron-right" title="下一页"></i></a></li>`;
                     h_ += `    <li class="page-item disabled"><a class="page-link" href="javascript:void(0);"><i class="bi bi-skip-forward" title="末页"></i></a></li>`
                 }
+
                 h_ += `    <li class="page-item disabled"><a class="page-link" href="javascript:void(0);">` + (data.pageno + `/` + data.pagecount) + `</a></li>`;
+
+                if (data.pagecount > 2) {
+                    h_ += `    <li class="page-item" data-pagecount="` + data.pagecount + `">
+                        <input type="text" class="form-control" name="page" placeholder="请输入页码" style="width: 90px;">
+                        <button class="btn btn-primary" type="button" onclick="jump_page(this,'` + t_url + `')">跳转</button>
+                        </li>`
+                }
+
                 h_ += `  </ul>`
             }
 
@@ -95,11 +104,25 @@
             if (data.row) {
                 var h_ = '<div class="card author-card"><div class="card-body">';
                 h_ += JSON.parse(data.row.body).html;
-                h_ +='</div></div>';
+                h_ += '</div></div>';
                 return h_;
             } else {
                 return "";
             }
+        }
+    </script>
+    <script type="text/javascript">
+        function jump_page(obj, t_url){
+            var pagecount =  obj.parentElement.dataset.pagecount;
+            var page = obj.parentElement.querySelector("input").value;
+            page = parseInt(page);
+            if(isNaN(page) || page < 1){
+                page = 1;
+            }
+            if(page > pagecount){
+                page = pagecount;
+            }
+            window.location.href = t_url + "page" + page + ".html";
         }
     </script>
 </body>

@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>Table 行拖拽示例</title>
 </head>
@@ -36,8 +36,12 @@
                 </draggable>
             </div>
             <h2>YqQueue 示例</h2>
+            <div style="margin: 12px 0; display: flex; align-items: center; gap: 8px;">
+                <span>isEdit：</span>
+                <el-switch v-model="isEdit" active-text="编辑" inactive-text="只读" />
+            </div>
             <div style="width: 100%; height: 250px; border: 1px solid var(--el-color-primary, #409eff)">
-                <yq-queue :titles="titles" v-model:rows="rows" height="250px">
+                <yq-queue :titles="titles" v-model:rows="rows" height="250px" :is-edit="isEdit">
                 </yq-queue>
             </div>
             <el-button class="show-queue-popper" type="primary" @click="showQueuePopper">打开队列弹窗</el-button>
@@ -76,7 +80,7 @@
                         "decimal": 0,
                         "ui_type": 1,
                         "ui_width": 120,
-                        "ui_visible": false,
+                        "ui_visible": true,
                         "ui_readonly": true,
                         "ui_mask": {}
                     },
@@ -175,10 +179,12 @@
 
                 const titles = ref(titles_2);
                 const rows = ref(rows_2);
+                const isEdit = ref(true);
 
                 return {
                     titles,
-                    rows
+                    rows,
+                    isEdit
                 };
             },
             methods: {

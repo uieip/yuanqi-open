@@ -1,24 +1,20 @@
-﻿<!DOCTYPE html>
+<uieip type="page" value="base"></uieip>
+<script src="/yqvue/test-theme-switch.js" defer></script>
+<uieip type="reg" value="console,login,session"></uieip>
+<!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqFlowEdit 流程图编辑组件测试</title>
-    <link rel="stylesheet" type="text/css" href="/font-awesome.min.css">
     <style>
-        @font-face {
-            font-family: 'FontAwesome';
-            src: url('/fonts/fontawesome-webfont.woff2?v=4.7.0') format('woff2'),
-                url('/fonts/fontawesome-webfont.woff?v=4.7.0') format('woff');
-            font-display: swap;
-        }
-
         body {
             margin: 0;
             padding: 0;
             overflow: auto;
+            background-color: var(--yq-bg);
+            color: var(--yq-text);
         }
 
         #app {
@@ -31,8 +27,8 @@
             align-items: center;
             gap: 20px;
             padding: 10px 20px;
-            background-color: var(--el-fill-color-light, #f5f7fa);
-            border-bottom: 1px solid var(--el-border-color-light, #e4e7ed);
+            background-color: var(--yq-bg-hover);
+            border-bottom: 1px solid var(--yq-border);
         }
 
         .flow-container {
@@ -42,16 +38,16 @@
 
         .test-content {
             padding: 10px 20px;
-            background-color: var(--el-bg-color, #fff);
-            border-top: 1px solid var(--el-border-color-light, #e4e7ed);
+            background-color: var(--yq-bg-panel);
+            border-top: 1px solid var(--yq-border);
             height: 300px;
             overflow: auto;
         }
 
         .json-preview {
             font-size: 14px;
-            color: var(--el-text-color-primary, #303133);
-            background-color: var(--el-fill-color-light, #f9f9f9);
+            color: var(--yq-text);
+            background-color: var(--yq-bg-hover);
             padding: 10px;
             border-radius: 4px;
         }
@@ -86,11 +82,12 @@
     <script>
         const { createApp, ref, watch, onMounted } = Vue;
         const { initTheme, YqFlowEdit } = YqwinPlus;
+
         initTheme();
 
         const formatJson = (obj) => {
-            return JSON.stringify(obj, null, 2);
-        };
+            return JSON.stringify(obj, null, 2)
+        }
 
         const flowDemo = {
             "info": {
@@ -376,39 +373,39 @@
                 const flowData = ref(JSON.parse(JSON.stringify(flowDemo)));
                 const mini = ref(false);
                 const onSave = (event , data ) => {
-                    console.log(event, data);
-                };
+                    console.log(event, data)
+                }
                 
                 const handleChange = (data) => {
-                    document.getElementById('jsonOutput').textContent = formatJson(data);
-                };
+                    document.getElementById('jsonOutput').textContent = formatJson(data)
+                }
 
                 const loadSampleData = () => {
                     flowData.value = JSON.parse(JSON.stringify(flowDemo));
-                };
+                }
 
                 const clearData = () => {
                     flowData.value = {
                         info: {},
                         node: [],
                         link: []
-                    };
-                };
+                    }
+                }
 
                 const updateJsonOutput = (val) => {
-                    const jsonOutput = document.getElementById('jsonOutput');
+                    const jsonOutput = document.getElementById('jsonOutput')
                     if (jsonOutput) {
-                        jsonOutput.textContent = formatJson(val);
+                        jsonOutput.textContent = formatJson(val)
                     }
-                };
+                }
 
                 watch(flowData, (val) => {
-                    updateJsonOutput(val);
-                }, { deep: true });
+                    updateJsonOutput(val)
+                }, { deep: true })
 
                 onMounted(() => {
-                    updateJsonOutput(flowData.value);
-                });
+                    updateJsonOutput(flowData.value)
+                })
 
                 return {
                     isEdit,
@@ -418,12 +415,12 @@
                     handleChange,
                     loadSampleData,
                     clearData
-                };
+                }
             }
-        });
+        })
 
-        app.use(ElementPlus);
-        app.mount('#app');
+        app.use(ElementPlus)
+        app.mount('#app')
     </script>
 </body>
 

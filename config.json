@@ -15,8 +15,6 @@
         "proxyurl": ""
     },
     "appauth": {
-        "mode": "enforce",
-        "info": "客户端准入与签名校验：off=直通 | audit=校验记日志不拒绝（灰度观察） | enforce=强制拒绝",
         "timestamp_window": 300,
         "nonce_ttl": 600,
         "legacy_get_fallback": true
@@ -59,7 +57,7 @@
             "dbType": "sqlite",
             "describe": "sqlite数据库",
             "connStr": "D:\\Spring\\yuanqi-open\\data\\yqbase.sqlite"
-        } 
+        }
     },
     "file": {
         "lists": [
@@ -78,8 +76,8 @@
         "sso": {
             "status": false,
             "url": "https://sso.uieip.com",
-            "appid": "c857e34765c71cd56f443b3811a52d3c",
-            "corpsecret": "yq-75ec54b10047431a5a8e5053cbe869be"
+            "appid": "***",
+            "corpsecret": "***"
         },
         "admin": [
             "22bd7aed-f114-4c59-9590-204e7d563245",
@@ -89,20 +87,20 @@
             "weixin": [
                 {
                     "describe": "微信中",
-                    "appid": "wx7b36fdbf11b180fc",
-                    "secret": "c07279a0408392ce465793d046efb9f5"
+                    "appid": "***",
+                    "secret": "***"
                 },
                 {
                     "describe": "网页中",
-                    "appid": "wx2065a6a876ee14cd",
-                    "secret": "bc39bd648c5bf63a83ccbebdf1d7098a"
+                    "appid": "***",
+                    "secret": "***"
                 }
             ]
         },
         "verif": {
             "check": false,
             "day": 10,
-            "secret_key": "1234567890",
+            "secret_key": "***",
             "email": {
                 "t1": {
                     "describe": "登录",
@@ -154,14 +152,14 @@
                 "status": true,
                 "default": "aliyun",
                 "aliyun": {
-                    "access_key_id": "LTAeCF1UqKqIbgJP",
-                    "access_key_secret": "c9LK1d1EwxxZJBehRlINZyV4SKMmUF",
+                    "access_key_id": "***",
+                    "access_key_secret": "***",
                     "sign_name": "远齐"
                 },
                 "tencent": {
                     "app_id": "1257053048",
-                    "secret_id": "AKI79xYw62lOrbswn7AzRm0D1yrkW6Rs77DD",
-                    "secret_key": "sXzDDqOksmTx0ax65EclmqH6mV8cxCMl",
+                    "secret_id": "***",
+                    "secret_key": "***",
                     "sign_name": "远齐",
                     "sms_sdk_app_id": "1400698176"
                 }
@@ -192,7 +190,7 @@
         "model": {
             "deepseek": {
                 "model_type": "deepseek",
-                "api_key": "sk-c41fe692e4d4d9df8b724e6641310d6c",
+                "api_key": "***",
                 "model": "deepseek-v4-pro",
                 "base_url": "https://api.deepseek.com",
                 "timeout": 30,
@@ -212,7 +210,7 @@
         "embedder": {
             "volcengine": {
                 "dirve_type": "volcengine",
-                "apiKey": "ark-0324ac57-a940-8d5ed7104b0e-46f4-9084-7ee5b",
+                "apiKey": "***",
                 "model": "doubao-embedding-vision-251215",
                 "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
                 "dimension": 1024

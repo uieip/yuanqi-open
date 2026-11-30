@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqLayoutui 测试</title>
     <!-- 自定义样式 -->
@@ -53,9 +53,10 @@
         </div>
     </div>
 
+    <!-- 导入 YqLayoutui 组件 -->
     <script>
         const { createApp, ref } = Vue;
-        const { initTheme, YqLayoutui } = YqwinPlus;
+        const { YqLayoutui, initTheme } = YqwinPlus;
         initTheme();
         
         const app = createApp({

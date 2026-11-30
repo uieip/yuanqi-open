@@ -137,7 +137,7 @@
 
   <script>
     const { createApp, ref } = Vue;
-    const { initTheme, YqTabs, YqTabPane, i18n } = YqwinPlus;
+    const { YqTabs, YqTabPane, initTheme } = YqwinPlus;
     initTheme();
 
     const app = createApp({
@@ -152,7 +152,6 @@
 
     app.component('yq-tabs', YqTabs)
     app.component('yq-tab-pane', YqTabPane)
-    app.use(i18n)
     app.use(ElementPlus)
     app.mount('#app')
   </script>

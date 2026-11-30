@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqDrawer测试页面</title>
     <style>
@@ -58,6 +58,9 @@
             <el-switch style="display: block" v-model="fullscreen" :active-value="true" :inactive-value="false"
                 active-color="#13ce66" inactive-color="#ff4949" active-text="全屏" inactive-text="非全屏">
             </el-switch>
+            <el-switch style="display: block" v-model="canFullscreen" :active-value="true" :inactive-value="false"
+                active-color="#13ce66" inactive-color="#ff4949" active-text="允许全屏切换" inactive-text="禁止全屏切换">
+            </el-switch>
             <el-switch style="display: block" v-model="modal" :active-value="true" :inactive-value="false"
                 active-color="#13ce66" inactive-color="#ff4949" active-text="弹窗模式" inactive-text="非弹窗模式">
             </el-switch>
@@ -67,10 +70,10 @@
     </div>
 
     <script>
-        const { createApp, render, ref } = Vue;
-        // 导入YqDialog组件
-        const { YqWindowApi, initTheme } = YqwinPlus;
+        const { createApp, createVNode, render, h, ref } = Vue;
+        const { YqDialog, YqWindowApi, initTheme } = YqwinPlus;
         const { ElButton } = ElementPlus;
+        // 导入YqDialog组件
         initTheme();
 
         const applet = {
@@ -87,6 +90,7 @@
                     left: 0,
                     top: 0,
                     fullscreen: false,
+                    canFullscreen: false,
                     showFooter: true,
                     drawerVNode: null,
                     footerButtons: [
@@ -131,6 +135,7 @@
                         height: this.height + 'vh',
                         showClose: this.showClose,
                         fullscreen: this.fullscreen,
+                        canFullscreen: this.canFullscreen,
                         // 移除iframe配置，启用默认插槽
                         type: 'iframe',
                         content: '/yqvue/test/window-dialog-childen.html',

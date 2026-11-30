@@ -26,12 +26,43 @@
             padding: 0 0 2px 10px;
             list-style: none;
         }
+
+        /* 文档页阅读数量 */
+        .doc-view-meta {
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px 4px 2px;
+        }
+
+        .doc-view-meta .uieip-tongji-view {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #8a99a8;
+            line-height: 1.6;
+        }
+
+        .doc-view-meta .uieip-tongji-view i { font-style: normal; }
+
+        .doc-view-meta .uieip-tongji-view .bi-eye {
+            font-size: 13px;
+            color: #9aa7b4;
+        }
+
+        .doc-view-meta .uieip-tongji-view .view {
+            font-weight: 600;
+            color: #6b7a8a;
+            padding-left: 0;
+        }
     </style>
 </head>
 
 <body>
+    <uieip type="file" value="exec" src="/cms/inc/pc_topmenu_exec.html"></uieip>
     <div class="container">
-        <uieip type="file" value="exec" src="/cms/inc/pc_topmenu_exec.html"></uieip>
         <div id="sidebar">
             <div id="sidebar-content" style="text-align: left;">
                 <uieip>_html</uieip>
@@ -42,8 +73,8 @@
         <div id="editormd-body">
             <div id="editormd-view">
             </div>
-            <div style=" float: right;margin: 12px 15px 5px 0;">
-                <span class="uieip-tongji-view" style="display: none;">阅读数量<i class="view"></i></span>
+            <div class="doc-view-meta">
+                <span class="uieip-tongji-view" style="display: none;"><i class="bi bi-eye"></i>阅读数量<i class="view"></i></span>
             </div>
         </div>
     </div>

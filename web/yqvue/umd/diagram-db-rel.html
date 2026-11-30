@@ -1,25 +1,21 @@
-﻿<!DOCTYPE html>
+<uieip type="page" value="base"></uieip>
+<script src="/yqvue/test-theme-switch.js" defer></script>
+<uieip type="reg" value="console,login,session"></uieip>
+<!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqChartDbRel 数据库关系图组件测试</title>
-    <link rel="stylesheet" type="text/css" href="/font-awesome.min.css">
     <style>
-        @font-face {
-            font-family: 'FontAwesome';
-            src: url('/fonts/fontawesome-webfont.woff2?v=4.7.0') format('woff2'),
-                url('/fonts/fontawesome-webfont.woff?v=4.7.0') format('woff');
-            font-display: swap;
-        }
-
         body {
             margin: 0;
             padding: 0;
             overflow: hidden;
             height: 100vh;
+            background-color: var(--yq-bg);
+            color: var(--yq-text);
         }
 
         #app {
@@ -34,8 +30,8 @@
             align-items: center;
             gap: 20px;
             padding: 10px 20px;
-            background-color: var(--el-fill-color-light, #f5f7fa);
-            border-bottom: 1px solid var(--el-border-color-light, #e4e7ed);
+            background-color: var(--yq-bg-hover);
+            border-bottom: 1px solid var(--yq-border);
             flex-shrink: 0;
         }
 
@@ -57,7 +53,7 @@
             width: 40%;
             display: flex;
             flex-direction: column;
-            border-left: 2px solid var(--el-border-color-light, #e4e7ed);
+            border-left: 2px solid var(--yq-border);
             overflow: hidden;
         }
 
@@ -65,11 +61,11 @@
             display: flex;
             align-items: center;
             padding: 8px 15px;
-            background-color: var(--el-fill-color-light, #f5f7fa);
-            border-bottom: 1px solid var(--el-border-color-light, #e4e7ed);
+            background-color: var(--yq-bg-hover);
+            border-bottom: 1px solid var(--yq-border);
             font-weight: bold;
             font-size: 14px;
-            color: var(--el-text-color-primary, #303133);
+            color: var(--yq-text-strong);
             flex-shrink: 0;
         }
 
@@ -77,13 +73,13 @@
             flex: 1;
             overflow: auto;
             padding: 10px;
-            background-color: var(--el-bg-color, #fff);
+            background-color: var(--yq-bg-panel);
         }
 
         .json-preview {
             font-size: 13px;
-            color: var(--el-text-color-primary, #303133);
-            background-color: var(--el-fill-color-light, #f9f9f9);
+            color: var(--yq-text);
+            background-color: var(--yq-bg-hover);
             padding: 10px;
             border-radius: 4px;
         }
@@ -120,9 +116,9 @@
     </div>
     <script>
         const { createApp, ref, watch, onMounted } = Vue;
-        const { initTheme, YqChartDbRel } = YqwinPlus;
+        const { initTheme, YqUiMaskEdit, YqChartDbRel } = YqwinPlus;
+
         initTheme();
-        const YqUiMaskEdit = YqwinPlus.YqUiMaskEdit;
 
         const defaultSampleData = {
             "title": {
@@ -299,8 +295,8 @@
             }
         });
 
-        app.use(ElementPlus);
-        app.mount('#app');
+        app.use(ElementPlus)
+        app.mount('#app')
     </script>
 </body>
 

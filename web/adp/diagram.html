@@ -7,14 +7,7 @@
     <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt" cache="true" minute="1440"></uieip>
     <title>数据库关系图</title>
     <style>
-        /* 添加 v-cloak 样式 */
-        [v-cloak] {
-            display: none;
-        }
-
-        /* 页面样式调整 */
         body {
-            display: block;
             margin: 0;
             padding: 0;
         }
@@ -29,18 +22,43 @@
 
 <body style="margin: 0; padding: 0; overflow: hidden;">
     <div id="app">
-        <yq-chart-db-rel v-model="chartData" :is-edit="isEdit" :mini="mini" :on-save="onSave"
-            :select-table="selectTable" />
+        <yq-container v-model:aside-width="leftW" style="height: 100%;">
+            <yq-con-aside style="padding-top: 1px;">
+                <yq-data-grid ref="tbDiagramRef" v-bind="tbDiagramParams"></yq-data-grid>
+            </yq-con-aside>
+            <yq-con-main style="padding:0;">
+                <yq-chart-db-rel ref="chartRef" v-bind="chartProps" />
+            </yq-con-main>
+        </yq-container>
     </div>
     <script>
-        const { createApp, ref, watch, onMounted } = Vue;
-        const { initTheme, YqMessage, YqUiMaskEdit, YqChartDbRel, yqData, YqWindowApi  } = YqwinPlus;
+        const { createApp, ref, onMounted, computed, h } = Vue;
+        const { initTheme, YqMessage, YqContainer, YqConAside, YqConMain, YqDataGrid, YqChartDbRel, yqData, YqWindowApi } = YqwinPlus;
         initTheme();
 
         let mainParams = {
-            dbname: "yqbase",
-            sid: null,
-            parent: null,
+            tb_diagram: {
+                dbname: "yqbase",
+                tbname: "sys_tb_diagram",
+                keyId: "sid",
+                order: "queue",
+                tempno: 1,
+                editMode: 3,
+                loadTitles: false,
+                loadData: false,
+                isPage: false,
+                isEdit: true,
+                copy: true,
+                add: true,
+                upp: false,
+                del: true,
+                isdel: true,
+                isdelField: "isdel",
+                move: true,
+                topnum: 99,  //水平菜单数量
+                isSimple: false,
+                isSeek: false,
+            },
             table: {
                 tbname: "sys_tb",
                 keyId: "sid",
@@ -66,35 +84,141 @@
                     return data.tb_type === 0 ? (data.describe ?? data.name) : ((data.describe ?? '') + "[" + (data.name ?? '') + "]");
                 },
             },
+            roles: {
+                tbname: "sys_roles",
+                keyId: "sid",
+                pKeyId: "pid",
+                pKeyValue: null,
+                displayMember: "name",
+                loadTitles: true,
+                loadDataType: 1,  //1-全部加载 其他-分级加载
+                loadData: true,
+                menuType: 3,
+                overflowY: true,
+
+                showMenu: false,
+                isEdit: false,
+
+                defaultExpandAll: true,
+                getNodeIcon: (node) => {
+                    if (node.roles_type === 0) {
+                        return "fa fa-folder-o";
+                    }
+                    if (node.roles_type === 1) {
+                        return "fa fa-file-text-o";
+                    }
+
+                    return "fa fa-folder-o";
+                },
+                cursor: "default",
+            },
         };
 
         window.onload = function () {
-            const urlParams = new URLSearchParams(window.location.search);
-            mainParams.dbname = urlParams.get('dbname') || mainParams.dbname;
-            mainParams.sid = urlParams.get('sid') || null;
             if (window.parent !== window.self) {
                 mainParams.parent = window.parent;
             }
-
             initApp();
         }
 
         const initApp = () => {
             const app = createApp({
                 components: {
+                    YqContainer,
+                    YqConAside,
+                    YqConMain,
+                    YqDataGrid,
                     YqChartDbRel
                 },
                 setup() {
-                    const isEdit = ref(true);
-                    const mini = ref(false);
-                    const chartData = ref([]);
+                    const leftW = ref(window.innerWidth * 0.20);
+                    if (leftW.value < 310) {
+                        leftW.value = 310;
+                    }
 
-                    let editRow = {};
+                    const db_data = ref([]);
+                    const db_sys_value = ref('');
+                    const editSid = ref(null);
+                    const editRow = ref({});
+
+                    const isEdit = ref(false);
+                    const chartData = ref(null);
+
+                    const tbDiagramRef = ref(null);
+
+                    const tbDiagramEdit = (row) => {
+                        if (row) {
+                            editSid.value = row.sid ? row.sid : null;
+                            editRow.value = row;
+                            var _data = {};
+                            if (!(row["data"] === undefined)) {
+                                _data = (row["data"] === null ? {} : JSON.parse(row["data"]));
+                            }
+                            chartData.value = _data;
+                        } else {
+                            editRow.value = {};
+                            chartData.value = {};
+                        }
+                        isEdit.value = true;
+                    }
+                    const tbDiagramParams = ref({
+                        ...mainParams.tb_diagram,
+                        dbname: db_sys_value.value,
+                        menuType: 3,
+                        loadData: false,
+                        loadTitles: false,
+                        afterSetTitles: async () => {
+                            await tbDiagramRef.value.loadData();
+                        },
+                        afterRowclick: async (row, params) => {
+                            if (row) {
+                                tbDiagramEdit(row);
+                            } else {
+                                editRow.value = {};
+                                chartData.value = {};
+                                isEdit.value = false;
+                            }
+                            return params;
+                        },
+                        beforeEdit: async (action, row, params) => {
+                            if (action == "add" || action == "upp") {
+                                tbDiagramEdit(row);
+
+                                return { cancel: true, row: row };
+                            } else {
+                                return { cancel: true, row };
+                            }
+                        },
+                    });
+
+                    const chartRef = ref(null);
+                    const chartProps = computed(() => ({
+                        sid: editSid.value,
+                        modelValue: chartData.value || {},
+                        // 组件内部编辑后会 emit update:modelValue，父级必须回写，
+                        // 否则组件的 innerChange 标记无法复位，会吞掉下一次行切换的数据
+                        'onUpdate:modelValue': (val) => {
+                            chartData.value = val;
+                        },
+                        mini: false,
+                        isEdit: isEdit.value,
+                        selectTable: selectTable,
+                        onPermission: onPermission,
+                        onSave: async (event, data) => {
+                            const diagram_row = { ...editRow.value, ...data.info };
+                            diagram_row["data"] = JSON.stringify(data);
+                            await tbDiagramRef.value.saveData([
+                                {
+                                    action: editRow.value?.sid ? "upp" : "add",
+                                    row: diagram_row,
+                                    key: (editRow.value?.sid ? editRow.value?._addKey : null),
+                                }
+                            ]);
+                        }
+                    }));
 
                     const selectTable = async (event) => {
-                        //console.log('selectTable event:', event);
                         const newNode = await showSelectTb(event.target);
-
                         return newNode;
                     };
 
@@ -121,6 +245,16 @@
                             width = 300;
                         }
 
+                        const selectDb = ref(db_sys_value.value);
+                        const dataTreeRef = ref(null);
+                        const handleDbChange = async (dbname) => {
+                            if (!dbname) {
+                                return;
+                            }
+                            selectDb.value = dbname;
+                            await dataTreeRef.value?.loadData();
+                        }
+
                         return new Promise((resolve) => {
                             const content = {
                                 h: 'div',
@@ -130,54 +264,120 @@
                                         height: '100%',
                                     }
                                 },
-                                children: {
-                                    h: 'YqDataTree',
+                                children: [{
+                                    h: 'div',
                                     props: {
-                                        ...mainParams.table,
-                                        menuType: 3,
-                                        dbname: mainParams.dbname,
-                                        height: height - 10,
-                                        onRowDoubleClick: async ({ row }) => {
-                                            //console.log('onRowDoubleClick row:', row);
-                                            if (row.tb_type == 0) {
-                                                return;
-                                            }
+                                        class: "control-group",
+                                        style: 'padding:5px 10px',
+                                    },
+                                    children: [
+                                        {
+                                            h: 'YqLabel',
+                                            props: {
+                                                label: "数据库",
+                                                labelDict: {
+                                                    "zh-CN": "数据库",
+                                                    "en": "Database",
+                                                },
+                                                style: "padding-right: 5px;",
+                                            },
 
-                                            const res = await yqData.tbTitle({
-                                                dbname: mainParams.dbname,
-                                                tbname: row.name,
-                                                tempno: -1,
-                                            });
+                                        },
+                                        {
+                                            h: 'ElSelect',
+                                            props: {
+                                                // 函数形式：YqBodyParam 每次渲染时求值，切换后能正确回显
+                                                modelValue: () => selectDb.value,
+                                                placeholder: "请选择数据库",
+                                                clearable: false,
+                                                style: "width: 230px;",
+                                                onChange: handleDbChange,
+                                            },
+                                            children: () => db_data.value.map((item) => ({
+                                                h: 'ElOption',
+                                                props: {
+                                                    label: item.describe,
+                                                    value: item.name,
+                                                },
+                                                children: [{
+                                                    h: 'div',
+                                                    props: {
+                                                        style: {
+                                                            display: 'flex',
+                                                            justifyContent: 'space-between',
+                                                            alignItems: 'center',
+                                                        }
+                                                    },
+                                                    children: [
+                                                        { h: 'span', children: item.describe + ' (' + item.name + ')' },
+                                                        {
+                                                            h: 'span',
+                                                            props: {
+                                                                style: {
+                                                                    color: 'var(--el-text-color-placeholder)',
+                                                                    fontSize: '13px',
+                                                                }
+                                                            },
+                                                            children: item.db_type,
+                                                        },
+                                                    ]
+                                                }]
+                                            }))
+                                        }
+                                    ]
+                                }, {
+                                    h: 'div',
+                                    props: {
+                                        style: 'height: calc(100% - 43px);',
+                                    },
+                                    children: {
+                                        ref: dataTreeRef,
+                                        h: 'YqDataTree',
+                                        props: {
+                                            ...mainParams.table,
+                                            menuType: 3,
+                                            // 函数形式，切换数据库后节点树按新库重新加载
+                                            dbname: () => selectDb.value,
+                                            onRowDoubleClick: async ({ row }) => {
+                                                if (row.tb_type == 0) {
+                                                    return;
+                                                }
 
-                                            //console.log('res:', res);
-                                            if (res.error != 0) {
-                                                YqMessage.error(res.info + "[" + res.error + "]");
-                                                return;
-                                            }
-
-                                            let fields = [];
-                                            for (let i = 0; i < res.titles.length; i++) {
-                                                fields.push({
-                                                    name: res.titles[i].name,
-                                                    title: res.titles[i].ui_title,
-                                                    type: res.titles[i].ui_type,
-                                                    visible: res.titles[i].ui_visible
+                                                const res = await yqData.tbTitle({
+                                                    dbname: selectDb.value,
+                                                    tbname: row.name,
+                                                    tempno: -1,
                                                 });
+
+                                                if (res.error != 0) {
+                                                    YqMessage.error(res.info + "[" + res.error + "]");
+                                                    return;
+                                                }
+
+                                                let fields = [];
+                                                for (let i = 0; i < res.titles.length; i++) {
+                                                    fields.push({
+                                                        name: res.titles[i].name,
+                                                        title: res.titles[i].ui_title,
+                                                        type: res.titles[i].ui_type,
+                                                        visible: res.titles[i].ui_visible
+                                                    });
+                                                }
+
+                                                const newNode = {
+                                                    dbname: selectDb.value,
+                                                    name: row.name,
+                                                    describe: row.describe,
+                                                    isdata: true,
+                                                    fields: fields
+                                                };
+
+                                                YqWindowApi.close(popperId, parent);
+                                                resolve(newNode);
                                             }
-
-                                            // 模拟添加表
-                                            const newNode = {
-                                                name: row.name,
-                                                describe: row.describe,
-                                                isdata: true,
-                                                fields: fields
-                                            };
-
-                                            YqWindowApi.close(popperId, parent);
-                                            resolve(newNode);
                                         }
                                     }
-                                }
+                                }]
                             }
 
                             const options = {
@@ -201,105 +401,222 @@
                         });
                     }
 
-
-                    const onSave = async (event, data) => {
-                        console.log('save event:', event, 'data:', data);
-
-                        if (!mainParams.parent || !mainParams.parent.updateDiagram) {
+                    const onPermission = async (event, data) => {
+                        const datasetId = editRow.value?.sid;
+                        if (!datasetId) {
                             YqMessage.error({
-                                message: '父窗口不存在或不支持更新关系图',
+                                message: '请先保存数据集',
                                 labelDict: {
-                                    "zh-CN": { message: '父窗口不存在或不支持更新关系图' },
-                                    "en": { message: 'Parent window does not exist or does not support updating the diagram' },
+                                    "zh-CN": { message: '请先保存数据集' },
+                                    "en": { message: 'Please save the dataset first' },
                                 },
                             });
                             return;
                         }
 
-                        if (data.info) {
-                            let keys = ['code', 'describe', 'root_tb', 'remark'];
-                            for (let key of keys) {
-                                if (data.info[key]) {
-                                    editRow[key] = data.info[key]
-                                } else {
-                                    delete editRow[key];
+                        let popperId = '';
+
+                        let parent = true;
+                        if (!window.parent || window.parent === window) {
+                            parent = false;
+                        }
+
+                        // 弹框高度 = 关系图组件高度 - 50
+                        const chartHeight = chartRef.value?.$el?.getBoundingClientRect?.().height
+                            || window.innerHeight - 100;
+                        let height = chartHeight - 50;
+                        let width = window.innerWidth - 100;
+                        if (width > 500) {
+                            width = 500;
+                        }
+                        if (width < 300) {
+                            width = 300;
+                        }
+
+                        // 当前数据集已关联的角色
+                        const selectRoles = ref([]);
+                        const loadRoles = async () => {
+                            const opts = {
+                                dbname: db_sys_value.value,
+                                tbname: "sys_roles_ai_dataset_rel",
+                                where: "dataset_id = '" + datasetId + "'",
+                                order: "sid"
+                            };
+                            const res = await yqData.dbTbSelect(opts);
+                            if (res.error === 0) {
+                                selectRoles.value = res.rows || [];
+                            } else {
+                                selectRoles.value = [];
+                            }
+                        };
+                        await loadRoles();
+
+                        const content = {
+                            h: 'div',
+                            props: {
+                                style: {
+                                    padding: '5px',
+                                    height: '100%',
+                                }
+                            },
+                            children: {
+                                h: 'YqDataTree',
+                                props: {
+                                    ...mainParams.roles,
+                                    menuType: 3,
+                                    dbname: db_sys_value.value,
+                                    height: height - 10,
+                                    getRightInfo: (nodeData) => {
+                                        const selected = (sid) => {
+                                            return h("a", {
+                                                style: {
+                                                    fontSize: '16px'
+                                                },
+                                                href: 'javascript:void(0);',
+                                                tag: sid,
+                                                onClick: async (e) => {
+                                                    let row = {
+                                                        sid: e.currentTarget.getAttribute("tag"),
+                                                    }
+                                                    const opts = {
+                                                        dbname: db_sys_value.value,
+                                                        tbname: "sys_roles_ai_dataset_rel",
+                                                        rows: [
+                                                            {
+                                                                action: "del",
+                                                                row: row,
+                                                            }
+                                                        ]
+                                                    };
+                                                    const res = await yqData.dbAction(opts);
+                                                    if (res.error == 0) {
+                                                        YqMessage.success({
+                                                            message: "删除成功",
+                                                            labelDict: {
+                                                                "zh-CN": { message: "删除成功" },
+                                                                "en": { message: "Delete succeeded" },
+                                                            },
+                                                        });
+                                                        const idx = selectRoles.value.findIndex(item => item.sid == sid);
+                                                        if (idx !== -1) {
+                                                            selectRoles.value.splice(idx, 1);
+                                                        }
+                                                    } else {
+                                                        YqMessage.error(res.info || res.msg || '操作失败');
+                                                    }
+                                                }
+                                            }, h("span", {
+                                                class: 'fa fa-check-square-o',
+                                                title: '删除选择',
+                                            }, ""));
+                                        }
+
+                                        const unselected = (roles_id) => {
+                                            return h("a", {
+                                                style: {
+                                                    fontSize: '16px'
+                                                },
+                                                href: 'javascript:void(0);',
+                                                tag: roles_id,
+                                                onClick: async (e) => {
+                                                    let row = {
+                                                        roles_id: e.currentTarget.getAttribute("tag"),
+                                                        dataset_id: datasetId,
+                                                    }
+                                                    const opts = {
+                                                        dbname: db_sys_value.value,
+                                                        tbname: "sys_roles_ai_dataset_rel",
+                                                        rows: [
+                                                            {
+                                                                action: "add",
+                                                                row: row,
+                                                            }
+                                                        ]
+                                                    };
+                                                    const res = await yqData.dbAction(opts);
+                                                    if (res.error == 0) {
+                                                        YqMessage.success({
+                                                            message: "添加成功",
+                                                            labelDict: {
+                                                                "zh-CN": { message: "添加成功" },
+                                                                "en": { message: "Add succeeded" },
+                                                            },
+                                                        });
+                                                        row.sid = res.rows[0].sid;
+                                                        selectRoles.value.push(row);
+                                                    } else {
+                                                        YqMessage.error(res.info || res.msg || '操作失败');
+                                                    }
+                                                }
+                                            }, h("span", {
+                                                class: 'fa fa-square-o',
+                                                title: '添加选择',
+                                            }, ""));
+                                        }
+
+                                        // 仅角色节点(roles_type===1)显示权限勾选
+                                        if (nodeData.roles_type !== 1) {
+                                            return null;
+                                        }
+
+                                        let role = selectRoles.value.find((item) => item.roles_id === nodeData.sid);
+                                        if (role) {
+                                            return selected(role.sid);
+                                        } else {
+                                            return unselected(nodeData.sid);
+                                        }
+                                    },
                                 }
                             }
                         }
-                        editRow.data = JSON.stringify(data);
 
-                        const rows = [{
-                            action: editRow.sid ? 'upp' : 'add',
-                            row: editRow
-                        }];
-                        const res = await yqData.dbAction({
-                            dbname: mainParams.dbname,
-                            tbname: 'sys_tb_diagram',
-                            rows: rows
-                        });
-
-                        editRow.sid = res.rows[0].sid;
-                        YqMessage.success({
-                            message: '保存成功',
+                        const options = {
+                            containerRef: event.target,
+                            placement: 'popper',
+                            showTitle: true,
+                            title: '数据集权限',
+                            icon: 'fa fa-lock',
+                            modal: false,
+                            top: 30,
+                            left: 0,
+                            width: width,
+                            height: height,
+                            fullscreen: false,
+                            type: 'param',
+                            content: content,
+                            overflow: 'hidden',
+                            showFooter: false,
+                            parent: parent,
                             labelDict: {
-                                "zh-CN": { message: '保存成功' },
-                                "en": { message: 'Save succeeded' },
-                            },
-                        });
-
-                        if (mainParams.parent && mainParams.parent.updateDiagram) {
-                            await mainParams.parent.updateDiagram({
-                                rows: rows,
-                                res: res
-                            });
+                                "zh-CN": { title: '数据集权限' },
+                                "en": { title: 'Dataset Permissions' },
+                            }
                         }
-                    };
+
+                        popperId = YqWindowApi.show(options);
+                    }
 
                     onMounted(async () => {
-                        try {
-                            if (!mainParams.sid) {
-                                return;
-                            }
-                            const res = await yqData.dbTbRow({
-                                dbname: mainParams.dbname,
-                                tbname: 'sys_tb_diagram',
-                                keyid: 'sid',
-                                keyval: mainParams.sid
-                            });
-                            console.log(res);
-                            if (res.error == 0) {
-                                if (res.row) {
-                                    editRow = res.row;
-                                    chartData.value = res.row.data ? JSON.parse(res.row.data) || [] : [];
-                                } else {
-                                    YqMessage.error({
-                                        message: '获取图表数据失败',
-                                        labelDict: {
-                                            "zh-CN": { message: '获取图表数据失败' },
-                                            "en": { message: 'Failed to load diagram data' },
-                                        },
-                                    });
-                                }
-                            } else {
-                                YqMessage.error(res.info || '获取图表数据失败');
-                            }
-                        } catch (error) {
-                            console.error('Error in onMounted:', error);
-                            YqMessage.error(error.message || '获取图表数据失败');
+                        const res = await yqData.dbList({});
+                        if (res.error == 0 && res.rows.length > 0) {
+                            db_data.value = res.rows;
+                            db_sys_value.value = res.rows[0].name;
+                            tbDiagramParams.value.dbname = db_sys_value.value;
+                            tbDiagramRef.value.initTitles();
                         }
                     });
 
                     return {
-                        isEdit,
-                        mini,
-                        chartData,
-                        onSave,
-                        selectTable
+                        leftW,
+                        tbDiagramRef,
+                        tbDiagramParams,
+                        chartRef,
+                        chartProps,
                     };
                 }
             });
 
-            app.use(ElementPlus, { })
+            app.use(ElementPlus);
             app.mount('#app')
         }
     </script>

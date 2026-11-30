@@ -7,11 +7,43 @@
 <head>
     <uieip type="file" value="inc" src="/cms/inc/pc_head_inc.html"></uieip>
     <uieip type="tmpl" value="cms.title"></uieip>
+    <style>
+        /* 单页阅读数量 */
+        .page-view-meta {
+            display: flex;
+            justify-content: flex-end;
+            padding: 8px 4px 0;
+        }
+
+        .page-view-meta .uieip-tongji-view {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #8a99a8;
+            line-height: 1.6;
+        }
+
+        .page-view-meta .uieip-tongji-view i { font-style: normal; }
+
+        .page-view-meta .uieip-tongji-view .bi-eye {
+            font-size: 13px;
+            color: #9aa7b4;
+        }
+
+        .page-view-meta .uieip-tongji-view .view {
+            font-weight: 600;
+            color: #6b7a8a;
+            padding-left: 0;
+        }
+    </style>
 </head>
 
 <body>
+    <uieip type="file" value="exec" src="/cms/inc/pc_topmenu_exec.html"></uieip>
     <div class="container">
-        <uieip type="file" value="exec" src="/cms/inc/pc_topmenu_exec.html"></uieip>
         <uieip type="file" value="exec" src="/cms/inc/pc_breadcrumb_exec.html"></uieip>
         <div class="row">
             <div class="col-md-3 col-sm-4 nopaddingright">
@@ -20,8 +52,8 @@
             <div class="col-md-9 col-sm-8">
                 <uieip id="div_row" type="tmpl" value="cms.datarow" dbname="yqbase" tbname="cms_oneshot"
                     seek="tid='{id}'" js="datarow_js" current="true"></uieip>
-                <div style="float: right;margin: -12px 15px 5px 0;">
-                    <span class="uieip-tongji-view" style="display: none;">阅读数量<i class="view"></i></span>
+                <div class="page-view-meta">
+                    <span class="uieip-tongji-view" style="display: none;"><i class="bi bi-eye"></i>阅读数量<i class="view"></i></span>
                 </div>
             </div>
         </div>

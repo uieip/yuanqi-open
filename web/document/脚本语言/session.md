@@ -1,4 +1,6 @@
-# 会话操作（session）
+- 接口：session
+- 功能：会话接口函数
+
 # 一、函数
 ## 1.1 获取SessionId
 ```javascript

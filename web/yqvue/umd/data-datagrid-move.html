@@ -5,7 +5,7 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>数据表格测试[排序]</title>
     <style>
@@ -168,37 +168,24 @@
                 :after-set-titles="afterSetTitles"
                 ></yq-data-grid>
         </div>
-
-        <div class="section-title">数据日志</div>
-        <div class="data-log">
-            <pre>{{data}}</pre>
-        </div>
     </div>
 
     <script>
         const { createApp, ref, computed, watch } = Vue;
-        const { initTheme, yqData, YqDataGrid } = YqwinPlus;
+        const { initTheme, YqDataGrid, YqWindowApi } = YqwinPlus;
+        // 导入组件
         initTheme();
 
         // 页面参数
         const eipParams = {
             $tbRef:null,
-            dbname:'',
+            dbname:'yqbase',
             tbname:'ab_test_move',
         }
 
         // 初始化应用
         window.onload = async function () {
-            try {
-                const res = await yqData.dbList()
-                if (res.error === 0 && res.rows && res.rows.length > 0) {
-                    eipParams.dbname = res.rows[0].name
-                }
-            } catch (error) {
-                console.error('获取数据库列表失败:', error)
-            } finally {
-                initApp()
-            }
+            initApp() 
         }
 
         // 页面加载完成后处理
@@ -236,7 +223,7 @@
 
                     // 响应式数据
                     const isDemo = ref(false)
-                    const ajaxUrl = ref("/_db.html")
+                    const ajaxUrl = ref("/api/ab_test_m.json")
                     const tbname = ref("ab_test_move")
                     const dbname = ref(eipParams.dbname)
                     const keyId = ref("sid")
@@ -348,6 +335,7 @@
                     const dataChange = (rows) => {
                         selectedId.value = null
                         console.log('@dataChange:', rows)
+                        data.value.rows = rows
                     }
 
                     const beforeSetData = async (rows) => {

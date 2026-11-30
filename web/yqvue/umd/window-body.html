@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqDrawer测试页面</title>
     <style>
@@ -79,8 +79,9 @@
 
     <script>
         const { createApp, ref, computed, h } = Vue;
-        // 导入YqDrawer组件
         const { YqBody, YqAttr, initTheme } = YqwinPlus;
+        const { ElButton } = ElementPlus;
+        // 导入YqDrawer组件
         initTheme();
 
         const testvue = {

@@ -1,10 +1,10 @@
 ﻿<uieip type="page" value="base" timeout="5000"></uieip>
-<script src="/yqvue/test-theme-switch.js" defer></script>
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>数据编辑测试</title>
     <style>
@@ -27,9 +27,10 @@
     </div>
 
     <script>
-        const { createApp, ref } = Vue;
-        const { ElMessage } = ElementPlus;
+        const { createApp, ref, computed, h } = Vue;
         const { initTheme, YqEdit, YqWindowApi } = YqwinPlus;
+        const { ElSwitch, ElMessage } = ElementPlus;
+        // 导入YqEdit组件
         initTheme();
 
         window.onload = function () {

@@ -1,31 +1,61 @@
 ﻿<uieip type="page" value="base"></uieip>
-<script src="/yqvue/test-theme-switch.js" defer></script>
 <uieip type="reg" value="console,login,session"></uieip>
 <!DOCTYPE html>
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
-    <title>数据表格测试</title>
+    <title>AI 对话测试</title>
     <style>
         body {
             background-color: var(--yq-bg);
             color: var(--yq-text);
         }
 
+        #app {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-toolbar {
+            flex: none;
+            padding: 4px 12px;
+        }
+
+        /* 底部留出浮动主题切换器(右下角 16px + 40px)的空间，避免遮挡发送按钮 */
+        .chat-wrap {
+            flex: 1;
+            min-height: 0;
+            padding-bottom: 60px;
+            box-sizing: border-box;
+        }
+
+        /* 组件根节点默认 height:100vh，改为撑满容器以适配顶部工具栏与底部留白 */
+        .chat-wrap > .yq-aichat {
+            height: 100%;
+        }
     </style>
 </head>
 
 <body style="padding: 0;margin: 0;">
     <div id="app">
-        <yq-ai-chat :chat-url="'/_aichat.html'" :select-first="false" :load-agents-log="false"
-            :load-sessions-log="false" :process-message-log="true" :tool-call="true" :show-title="true"></yq-ai-chat>
+        <div class="chat-toolbar">
+            <el-switch v-model="showUserInfo" :active-value="true" :inactive-value="false" active-text="显示用户信息" inactive-text="隐藏用户信息"></el-switch>
+        </div>
+        <div class="chat-wrap">
+            <yq-ai-chat :chat-url="'/_aichat.html'" :select-first="false" :load-agents-log="false"
+                :load-sessions-log="false" :process-message-log="true" :tool-call="true" :show-title="true"
+                :show-user-info="showUserInfo" @on-user-menu-click="onUserMenuClick"></yq-ai-chat>
+        </div>
     </div>
 
     <script>
-        const { createApp } = Vue;
-        const { initTheme, YqAiChat } = YqwinPlus;
+        const { createApp, ref } = Vue;
+        const { initTheme, YqAiChat, YqWindowApi } = YqwinPlus;
+        // 导入组件
         initTheme();
 
         const initApp = () => {
@@ -35,9 +65,14 @@
                 },
 
                 setup() {
-
+                    const showUserInfo = ref(false);
+                    // 用户下拉菜单点击（个人信息/设置/退出登录）
+                    const onUserMenuClick = (event, item) => {
+                        console.log('[YqAiChat] onUserMenuClick:', item.id, item.label)
+                    };
                     return {
-
+                        showUserInfo,
+                        onUserMenuClick
                     }
                 }
             })

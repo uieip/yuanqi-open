@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqUiMask 测试</title>
     <!-- 自定义样式 -->
@@ -111,9 +111,10 @@
         </div>
     </div>
 
+    <!-- 导入 YqUiMask 组件 -->
     <script>
         const { createApp, ref, watch } = Vue;
-        const { initTheme, YqUiMaskEdit, YqUiMaskText } = YqwinPlus;
+        const { YqUiMaskEdit, YqUiMaskText, initTheme } = YqwinPlus;
         initTheme();
 
         const app = createApp({

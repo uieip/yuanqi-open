@@ -6,7 +6,7 @@
 
 <head>
     <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-  <link rel="stylesheet" href="/yqvue/test-ui.css">
+    <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>数据表格测试</title>
     <style>
         * {
@@ -108,10 +108,12 @@
 
         <div class="control-panel">
             <div class="control-group">
-                <el-switch v-model="isEdit" :active-value="true" :inactive-value="false" active-text="编辑" inactive-text="不编辑"></el-switch>
+                <el-switch v-model="isEdit" :active-value="true" :inactive-value="false" active-text="编辑"
+                    inactive-text="不编辑"></el-switch>
             </div>
             <div class="control-group">
-                <el-switch v-model="isPage" :active-value="true" :inactive-value="false" active-text="分页" inactive-text="不分页"></el-switch>
+                <el-switch v-model="isPage" :active-value="true" :inactive-value="false" active-text="分页"
+                    inactive-text="不分页"></el-switch>
             </div>
             <div class="control-group">
                 <label>语言</label>
@@ -122,17 +124,21 @@
             </div>
             <span class="divider">|</span>
             <div class="control-group">
-                <el-switch v-model="rownumbers" :active-value="true" :inactive-value="false" active-text="显示行号" inactive-text="不显示行号"></el-switch>
+                <el-switch v-model="rownumbers" :active-value="true" :inactive-value="false" active-text="显示行号"
+                    inactive-text="不显示行号"></el-switch>
             </div>
             <span class="divider">|</span>
             <div class="control-group">
-                <el-switch v-model="showMenu" :active-value="true" :inactive-value="false" active-text="显示菜单" inactive-text="不显示菜单"></el-switch>
+                <el-switch v-model="showMenu" :active-value="true" :inactive-value="false" active-text="显示菜单"
+                    inactive-text="不显示菜单"></el-switch>
             </div>
             <div class="control-group">
-                <el-switch v-model="stripe" :active-value="true" :inactive-value="false" active-text="显示斑马纹" inactive-text="不显示斑马纹"></el-switch>
+                <el-switch v-model="stripe" :active-value="true" :inactive-value="false" active-text="显示斑马纹"
+                    inactive-text="不显示斑马纹"></el-switch>
             </div>
             <div class="control-group">
-                <el-switch v-model="border" :active-value="true" :inactive-value="false" active-text="显示边框" inactive-text="不显示边框"></el-switch>
+                <el-switch v-model="border" :active-value="true" :inactive-value="false" active-text="显示边框"
+                    inactive-text="不显示边框"></el-switch>
             </div>
             <span class="divider">|</span>
             <div class="control-group">
@@ -158,7 +164,7 @@
                     <el-option label="form编辑模式" value="2"></el-option>
                 </el-select>
             </div>
-             
+
             <div class="control-group">
                 <el-switch v-model="checkBlank" active-text="检查空值" inactive-text="不检查空值"></el-switch>
             </div>
@@ -176,6 +182,10 @@
                 <label>选中行</label>
                 <el-switch v-model="selected" active-text="选中行" inactive-text="不选中行"></el-switch>
             </div>
+            <div class="control-group">
+                <label>设置</label>
+                <el-switch v-model="setting" active-text="设置" inactive-text="不设置"></el-switch>
+            </div>
         </div>
 
         <div class="section-title">数据表格</div>
@@ -184,22 +194,14 @@
                 :key-id="keyId" :binding-key-id="bindingKeyId" :binding-value="bindingValue" :p-key-id="pKeyId"
                 :p-key-value="pKeyValue" :tempno="tempno" :add-where="addWhere" :order="order" :is-page="isPage"
                 :page-size="pageSize" :rownumbers="rownumbers" :frozen-num="frozenNum" :row-class-name="rowClassName"
-                 :load-data="loadData" :height="height" :edit-mode="editModeInt"
-                :edit-type="editTypeInt" :edit-mode-w="editModeW" :edit-mode-h="editModeH" :edit-mode-no="editModeNo"
-                :edit-url="editUrl" :is-edit="isEdit" :btn-mini="btnMini" :copy="copy" :add="add" :upp="upp" :del="del"
-                :isdel="isdel" :state="state" :state-field="stateField" :isdel-edit="isdelEdit" :move="move"
-                :toexcel="toexcel" :excel-name="excelName" :inexcel="inexcel" :show-menu="showMenu"
-                :check-blank="checkBlank"
-                :load-default="loadDefault"
-                :link-field="linkField"
-                :edit-placement="editPlacement"
-                :stripe="stripe"
-                :border="border"
-                @update:rows="dataChange"
-                @row-click="rowClick"
-                :before-set-titles="beforeSetTitles"
-                :selected="selected"
-                ></yq-data-grid>
+                :load-data="loadData" :height="height" :edit-mode="editModeInt" :edit-type="editTypeInt"
+                :edit-mode-w="editModeW" :edit-mode-h="editModeH" :edit-mode-no="editModeNo" :edit-url="editUrl"
+                :is-edit="isEdit" :btn-mini="btnMini" :copy="copy" :add="add" :upp="upp" :del="del" :isdel="isdel"
+                :state="state" :state-field="stateField" :isdel-edit="isdelEdit" :move="move" :toexcel="toexcel"
+                :excel-name="excelName" :inexcel="inexcel" :show-menu="showMenu" :check-blank="checkBlank"
+                :load-default="loadDefault" :link-field="linkField" :edit-placement="editPlacement" :stripe="stripe"
+                :border="border" @update:rows="dataChange" @row-click="rowClick" :before-set-titles="beforeSetTitles"
+                :selected="selected" :setting="setting"></yq-data-grid>
         </div>
 
         <div class="section-title">数据日志</div>
@@ -210,7 +212,8 @@
 
     <script>
         const { createApp, ref, computed, watch } = Vue;
-        const { initTheme, yqData, YqDataGrid, setLocale, getLocale } = YqwinPlus;
+        const { initTheme, YqDataGrid, YqWindowApi, i18n, setLocale, getLocale } = YqwinPlus;
+        // 导入组件
         initTheme();
 
         let dbname = "yqbase"
@@ -223,7 +226,7 @@
                 data() {
                     return {
                         editPlacement: "popper",
-                        placement:["left", "top", "center", "right", "popper", "bottom", "fullscreen"],
+                        placement: ["left", "top", "center", "right", "popper", "bottom", "fullscreen"],
                     }
                 },
                 setup() {
@@ -250,7 +253,7 @@
 
                     // 响应式数据
                     const isDemo = ref(false)
-                    const ajaxUrl = ref("/_db.html")
+                    const ajaxUrl = ref("/api/ab_test_m.json")
                     const tbname = ref("ab_test_m")
                     const keyId = ref("sid")
                     const bindingKeyId = ref(null)
@@ -298,6 +301,7 @@
                     const stripe = ref(true)
                     const border = ref(false)
                     const selected = ref(true)
+                    const setting = ref(true)
 
                     // 方法
                     const dataChange = (rows) => {
@@ -307,14 +311,14 @@
                     }
 
                     const rowClick = (row) => {
-                         console.log('点击行:', row)
+                        console.log('点击行:', row)
                         if (row === null) {
                             return
                         }
                         selectedId.value = row.sid
                     }
 
-                    const linkField = ref(["textbox","datebox"])
+                    const linkField = ref(["textbox", "datebox"])
 
                     const beforeSetTitles = async (titles) => {
                         console.log("beforeSetTitles", JSON.stringify(titles, null, 2));
@@ -374,10 +378,11 @@
                         stripe,
                         border,
                         selected,
+                        setting,
                         // 方法
                         dataChange,
                         rowClick,
-                        
+
                         linkField,
                         beforeSetTitles
                     }
@@ -385,22 +390,13 @@
             })
 
             app.use(ElementPlus)
-            app.use(YqwinPlus.i18n)
+            app.use(i18n)
             app.mount('#app')
         }
 
-        // 初始化应用
-        window.onload = async function () {
-            try {
-                const res = await yqData.dbList()
-                if (res.error === 0 && res.rows && res.rows.length > 0) {
-                    dbname = res.rows[0].name
-                }
-            } catch (error) {
-                console.error('获取数据库列表失败:', error)
-            } finally {
-                initApp()
-            }
+        // 自定义 ajaxUrl 使用 JSON 测试数据，无需查询数据库列表
+        window.onload = function () {
+            initApp()
         }
     </script>
 </body>

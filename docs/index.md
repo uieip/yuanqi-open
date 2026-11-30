@@ -6,7 +6,7 @@
 - 当前版本：**v1.0**（2026-10-06 定版）
 - 开源许可证：**MIT**
 - 本发布包：**Windows x64 + SQLite**，解压即用，无需安装 Go / Node.js / 数据库 / Web 服务器
-- 国内镜像：<https://gitee.com/uieip/yuanqi-open>　|　GitHub：<https://github.com/uieip/yuanqi-open>
+- 代码仓库：Gitee <https://gitee.com/uieip/yuanqi-open>
 
 ## 它解决什么问题
 
@@ -36,7 +36,7 @@
 > Windows 10/11 或 Windows Server（x64），无需安装任何运行时。
 
 ```powershell
-git clone https://github.com/uieip/yuanqi-open.git D:\Spring\yuanqi-open
+git clone https://gitee.com/uieip/yuanqi-open.git D:\Spring\yuanqi-open
 cd D:\Spring\yuanqi-open; .\uieip-windows.exe
 start http://127.0.0.1:8011/adp/    # 账号 spring / 密码 uieip.123
 ```

@@ -2,16 +2,15 @@
 <html lang="en">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
-    <link rel="stylesheet" href="/yqvue/test-ui.css">
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
+  <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>Document</title>
     <style>
         body {
             background-color: var(--yq-bg);
             color: var(--yq-text);
         }
-
         #app {
             margin: 20px;
         }
@@ -53,7 +52,7 @@
         <div>{{row}}</div>
     </div>
     <script>
-        const { createApp, ref, computed, watch } = Vue;
+        const { createApp, ref, computed, h, watch } = Vue;
         const { initTheme, YqAttr, YqAttrText, yqUiPub } = YqwinPlus;
         initTheme();
 

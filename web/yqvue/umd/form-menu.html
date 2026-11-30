@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>Menu</title>
     <style>
@@ -51,7 +51,7 @@
     </div>
     <script>
         const { createApp, ref, computed } = Vue;
-        const { initTheme, YqEditMenu, YqSeekMenu, YqSeekField, YqSeekAttr } = YqwinPlus;
+        const { YqEditMenu, YqSeekMenu, YqSeekField, YqSeekAttr, initTheme } = YqwinPlus;
         initTheme();
         const app = createApp({
             components: {

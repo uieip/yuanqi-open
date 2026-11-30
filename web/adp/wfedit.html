@@ -5,7 +5,7 @@
 
 <head>
     <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt" cache="true" minute="1440"></uieip>
-    <title>流程管理</title> 
+    <title>流程管理</title>
     <style>
         #app {
             width: 100vw;
@@ -35,7 +35,7 @@
     <script>
         const { ref, onMounted, createApp, nextTick, computed } = Vue;
         const { ElSelect, ElOption } = ElementPlus;
-        const { initTheme, YqWindowApi, yqData, YqDataTree, YqDataGrid, YqFlowEdit, YqContainer, YqConAside, YqConMain  } = YqwinPlus;
+        const { initTheme, YqWindowApi, yqData, YqDataTree, YqDataGrid, YqFlowEdit, YqContainer, YqConAside, YqConMain } = YqwinPlus;
         initTheme();
 
         let mainParams = {
@@ -123,6 +123,7 @@
 
                     const mainId = ref(null);
                     const verId = ref(null);
+                    const isEdit = ref(false);
                     let verRow = ref(null);
                     const wfData = ref(null);
                     const mainProps = ref({
@@ -146,6 +147,51 @@
                             }
                         }
                     });
+
+
+                    const uppVerInfo = (row) => {
+                        if (row) {
+                            verId.value = row.sid;
+                            verRow.value = row;
+
+                            // 流程信息处理
+                            var _json = {};
+                            if (!(row["json"] === undefined)) {
+                                _json = (row["json"] === null ? {} : JSON.parse(row["json"]));
+                                if (_json.info === null || _json.info === undefined) {
+                                    _json.info = {};
+                                }
+                                if (_json.node === null || _json.node === undefined) {
+                                    _json.node = [];
+                                }
+                                if (_json.link === null || _json.link === undefined) {
+                                    _json.link = [];
+                                }
+
+                                const info_fields = ["ver", "current", "name", "describe", "func", "db_name",
+                                    "tb_name", "state_field", "state_func", "state_start", "state_start_name",
+                                    "parameter", "case_when", "remark"]
+                                for (var index = 0; index < info_fields.length; index++) {
+                                    var _sval = info_fields[index];
+                                    if (!(row[_sval] === undefined || row[_sval] === null)) {
+                                        if (_sval == "parameter") {
+                                            _json.info[_sval] = (row[_sval] === null ? null : JSON.parse(row[_sval]));
+                                        } else {
+                                            _json.info[_sval] = row[_sval];
+                                        }
+                                    }
+                                }
+                            }
+                            wfData.value = _json;
+                            // -------------
+                        }
+                        else {
+                            verId.value = null;
+                            verRow.value = null;
+                            wfData.value = {};
+                        }
+                    }
+
                     const verProps = ref({
                         ...mainParams.ver,
                         menuType: 3,
@@ -156,54 +202,29 @@
                             await mainRef.value.loadData();
                         },
                         onRowClick: async ({ row }) => {
+                            uppVerInfo(row);
                             if (row) {
-                                verId.value = row.sid;
-                                verRow.value = row;
-                                 
-                                // 流程信息处理
-                                var _json = {};
-                                if (!(row["json"] === undefined)) {
-                                    _json = (row["json"] === null ? {} : JSON.parse(row["json"]));
-                                    if (_json.info === null || _json.info === undefined) {
-                                        _json.info = {};
-                                    }
-                                    if (_json.node === null || _json.node === undefined) {
-                                        _json.node = [];
-                                    }
-                                    if (_json.link === null || _json.link === undefined) {
-                                        _json.link = [];
-                                    }
-
-                                    const info_fields = ["ver", "current", "name", "describe", "func", "db_name",
-                                        "tb_name", "state_field", "state_func", "state_start", "state_start_name",
-                                        "parameter", "case_when", "remark"]
-                                    for (var index = 0; index <  info_fields.length; index++) {
-                                        var _sval =  info_fields[index];
-                                        if (!(row[_sval] === undefined || row[_sval] === null)) {
-                                            if (_sval == "parameter") {
-                                                _json.info[_sval] = (row[_sval] === null ? null : JSON.parse(row[_sval]));
-                                            } else {
-                                                _json.info[_sval] = row[_sval];
-                                            }
-                                        }
-                                    }
-                                }
-                                wfData.value = _json;
-                                // -------------
+                                isEdit.value = true;
+                            } else {
+                                isEdit.value = false;
                             }
-                            else {
-                                verId.value = null;
-                                verRow.value = null;
-                                wfData.value = {};
+                        },
+                        beforeEdit: async (action, row, params) => {
+                            if (action == "add" || action == "upp") {
+                                uppVerInfo(row);
+                                isEdit.value = true;
+                                return { cancel: true, row: row };
+                            } else {
+                                return { cancel: true, row };
                             }
-                        }
+                        },
                     });
 
                     const wfProps = computed(() => ({
                         verId: verId.value,
                         modelValue: wfData.value || {},
                         mini: true,         // 是否迷你模式
-                        isEdit: verId.value ? true : false,
+                        isEdit: isEdit.value,
                         onSave: async (event, data) => {
                             const ver_row = { ...verRow.value, ...data.info };
                             if (typeof ver_row["parameter"] == "object") {
@@ -213,7 +234,11 @@
                             }
                             delete data.info.parameter
                             ver_row["json"] = JSON.stringify(data);
-                            verRef.value.saveData([{ action: "upp", row: ver_row, key: verRow.value["_addKey"] }]);
+                            verRef.value.saveData([{
+                                action: (ver_row.sid ? "upp" : "add"),
+                                row: ver_row,
+                                key: (ver_row.sid ? verRow.value?._addKey : null)
+                            }]);
                         }
                     }));
 

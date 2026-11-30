@@ -10,8 +10,8 @@
 </head>
 
 <body>
-    <div class="container py-3">
-        <uieip type="file" value="exec" src="/cms/inc/pc_topmenu_exec.html"></uieip>
+    <uieip type="file" value="exec" src="/cms/inc/pc_topmenu_exec.html"></uieip>
+    <div class="container">
         <uieip type="file" value="exec" src="/cms/inc/pc_breadcrumb_exec.html"></uieip>
         <div class="row">
             <div class="col-md-8 col-sm-7">
@@ -58,9 +58,9 @@
                 h_ += '      <span class="meta-stats">';
                 h_ += '          <span class="uieip-tongji-view" style="display: none;">阅读数量<i class="view"></i></span>';
                 h_ += '          <span class="uieip-tongji-list" data-type="like,fav,comment" data-link="/' + nav.path + '/' + data.row.tid + '.html" data-status="active" style="display: none;">';
-                h_ += '              <span class="like"><i class="bi bi-hand-thumbs-up"></i></span>';
-                h_ += '              <span class="fav"><i class="bi bi-star"></i></span>';
-                h_ += '              <span class="comment"><i class="bi bi-chat"></i></span>';
+                h_ += '              <span class="like"><i class="bi bi-hand-thumbs-up"></i><span class="count"></span></span>';
+                h_ += '              <span class="fav"><i class="bi bi-star"></i><span class="count"></span></span>';
+                h_ += '              <span class="comment"><i class="bi bi-chat"></i><span class="count"></span></span>';
                 h_ += '          </span>';
                 h_ += '      </span>';
                 h_ += '   </div>';

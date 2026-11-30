@@ -6,7 +6,7 @@
 
 <head>
     <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-  <link rel="stylesheet" href="/yqvue/test-ui.css">
+    <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>数据表格测试</title>
     <style>
         * {
@@ -155,12 +155,21 @@
             <div class="control-group">
                 <el-switch v-model="isSeek" active-text="显示高级查询" inactive-text="不显示高级查询"></el-switch>
             </div>
+            <span class="divider">|</span>
+            <div class="control-group">
+                <el-switch v-model="resizable" active-text="可调整列宽" inactive-text="固定列宽"></el-switch>
+            </div>
+            <span class="divider">|</span>
+            <div class="control-group">
+                <el-switch v-model="setting" active-text="显示设置" inactive-text="隐藏设置"></el-switch>
+            </div>
         </div>
 
         <div class="control-panel">
             <div class="control-group">
                 <label>选择数量 max</label>
-                <el-input-number v-model="selectMax" :min="0" :max="10" :step="1" :controls-position="right"></el-input-number>
+                <el-input-number v-model="selectMax" :min="0" :max="10" :step="1"
+                    controls-position="right"></el-input-number>
             </div>
         </div>
 
@@ -168,25 +177,20 @@
             <div class="left-panel">
                 <div class="section-title">数据表格</div>
                 <div class="yq-data-grid-container">
-                    <yq-table-show ref="singleTable" :is-demo="isDemo" :ajax-url="ajaxUrl" :db-name="dbname"
-                        :tb-name="tbname" :temp-no="tempno" :add-where="addWhere" :order="order" :is-page="isPage"
-                        :page-size="pageSize" :rownumbers="rownumbers" :border="border" :seek-simple="seekSimple"
-                        :is-seek="isSeek"  :select-max="selectMax"
+                    <yq-table-show ref="singleTable" :ajax-url="ajaxUrl" :db-name="dbname" :tb-name="tbname"
+                        :temp-no="tempno" :add-where="addWhere" :order="order" :is-page="isPage"
+                        :rownumbers="rownumbers" :border="border" :seek-simple="seekSimple" :is-seek="isSeek"
+                        :resizable="resizable" :setting="setting" :select-max="selectMax"
                         v-model:options="options"></yq-table-show>
-                </div>
-            </div>
-            <div class="right-panel">
-                <div class="section-title">数据日志</div>
-                <div class="options-log">
-                    <pre>{{ (options.baseRows?options.baseRows:"无") }}</pre>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const { createApp, ref } = Vue;
-        const { initTheme, yqData, YqTableShow } = YqwinPlus;
+        const { createApp, ref, computed, watch } = Vue;
+        const { initTheme, YqTableShow } = YqwinPlus;
+        // 导入组件
         initTheme();
 
         let dbname = "yqbase"
@@ -201,6 +205,8 @@
                         isPage: true,
                         rownumbers: true,
                         border: false,
+                        resizable: true,
+                        setting: true,
 
                         selectMax: 1,
 
@@ -211,7 +217,7 @@
                 setup() {
                     // 响应式数据
                     const isDemo = ref(false)
-                    const ajaxUrl = ref("/_db.html")
+                    const ajaxUrl = ref("/api/ab_test_m.json")
                     const tbname = ref("ab_test_m")
                     const tempno = ref(1)
                     const addWhere = ref("")
@@ -260,16 +266,7 @@
 
         // 初始化应用
         window.onload = async function () {
-            try {
-                const res = await yqData.dbList()
-                if (res.error === 0 && res.rows && res.rows.length > 0) {
-                    dbname = res.rows[0].name
-                }
-            } catch (error) {
-                console.error('获取数据库列表失败:', error)
-            } finally {
-                initApp()
-            }
+            initApp()
         }
     </script>
 </body>

@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqMarkdownView 组件测试</title>
     <style>
@@ -214,7 +214,7 @@
     </div>
     
     <script>
-        const { createApp, ref } = Vue;
+        const { createApp, ref, watch } = Vue;
         const { initTheme, YqMarkdownView } = YqwinPlus;
         initTheme();
 
@@ -281,7 +281,6 @@ YqMarkdownView 是一个基于 Vue 3 和 marked.js 的 Markdown 预览组件。
 ## JavaScript 示例
 \`\`\`javascript
 // YqMarkdownView 组件示例
-import { YqMarkdownView } from '/src'
 
 export default {
   components: {

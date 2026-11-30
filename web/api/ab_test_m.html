@@ -1,0 +1,126 @@
+﻿<uieip type="reg" value="data"></uieip>
+<script runat="server">
+    const action = request.param("action");
+
+    // 本接口访问测试表，可由请求参数指定其它 ab_test 开头的表
+    const dbName = "yqbase";
+    let tbName = request.param("tbname");
+    if (!tbName) {
+        tbName = request.param("tbName");
+    }
+    if (!tbName) {
+        tbName = "ab_test_m";
+    }
+
+    let _res = {};
+    if (tbName.indexOf("ab_test") == 0) {
+         _res = actionRun(); 
+    } else {
+       _res = {
+            error: 2,
+            info: tbName + " 不是测试表",
+            rows: [],
+        };
+    }
+
+    function actionRun() {
+        let res = {};
+        switch (action) {
+            case "dbs":
+                res = {
+                    error: 0,
+                    info: "ok",
+                    rows: data.dbs(),
+                };
+                break;
+
+            case "title": {
+                let tempno = request.param("tempno");
+                tempno = tempno === null ? -1 : parseInt(tempno);
+                res = data.title(dbName, tbName, tempno);
+                break;
+            }
+
+            case "model": {
+                let tempno = request.param("tempno");
+                tempno = tempno === null ? -1 : parseInt(tempno);
+                res = data.model(dbName, tbName, tempno);
+                break;
+            }
+
+            case "select": {
+                const where = request.param("where");
+                const order = request.param("order");
+                res = data.select(dbName, tbName, where, order);
+                break;
+            }
+
+            case "paging": {
+                let pagesize = request.param("pageSize");
+                if (pagesize === null) {
+                    pagesize = request.param("pagesize");
+                }
+                pagesize = pagesize === null ? 10 : parseInt(pagesize);
+
+                let pageno = request.param("pageNo");
+                if (pageno === null) {
+                    pageno = request.param("pageno");
+                }
+                pageno = pageno === null ? 1 : parseInt(pageno);
+
+                const where = request.param("where");
+                const order = request.param("order");
+                res = data.paging(dbName, tbName, where, order, pagesize, pageno);
+                break;
+            }
+
+            case "row": {
+                const keyid = request.param("keyid");
+                const keyval = request.param("keyval");
+                res = data.row(dbName, tbName, keyid, keyval);
+                break;
+            }
+
+            case "foreignkey": {
+                let json = request.param("json");
+                json = json === null ? [] : JSON.parse(json);
+
+                for (let i = 0; i < json.length; i++) {
+                    json[i].dbname = dbName;
+                    if (json[i].tbname === null) {
+                        json[i].tbname = tbName;
+                    }
+                    if(json[i].tbname.indexOf("ab_test") != 0) {
+                        res = {
+                            error: 2,
+                            info: json[i].tbname + " 不是测试表",
+                            rows: [],
+                        };
+                        break;
+                    }
+                }
+
+                res = data.foreignkey(json);
+                break;
+            }
+
+            case "action": {
+                let json = request.param("json");
+                json = json === null ? [] : JSON.parse(json);
+                res = data.action(dbName, tbName, json);
+                break;
+            }
+
+            default:
+                res = {
+                    error: 1,
+                    info: `action[${action}] not found`,
+                };
+                break;
+        }
+
+        return res;
+    }
+
+    response.write(JSON.stringify(_res));
+</script>

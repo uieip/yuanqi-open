@@ -5,7 +5,7 @@
 
 <head>
     <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt" cache="true" minute="1440"></uieip>
-    <title>数据管理</title> 
+    <title>数据管理</title>
     <style>
         #app {
             width: 100vw;
@@ -16,12 +16,12 @@
 </head>
 
 <body style="margin: 0; padding: 0; overflow: hidden;display: block;">
-     <div id="app" style="padding: 1px 0 0 0; ">
+    <div id="app" style="padding: 1px 0 0 0; ">
         <yq-data-grid ref="gridRef" v-bind="gridProps" @row-click="rowClick"></yq-data-grid>
     </div>
     <script>
         const { ref, onMounted, createApp, computed } = Vue;
-        const { initTheme, YqMessage, YqWindowApi, yqData, YqDataPub, YqMessageBox, PasswordEncoder, YqDataGrid  } = YqwinPlus;
+        const { initTheme, YqMessage, YqWindowApi, yqData, YqDataPub, YqMessageBox, PasswordEncoder, YqDataGrid } = YqwinPlus;
         initTheme();
 
         let mainParams = {
@@ -116,7 +116,7 @@
                         default: "默认值",
                         min: 0,
                         max: 50,
-                        blank: false,
+                        blank: true,
                         format: ""
                     },
                     group: "账户信息"
@@ -205,7 +205,7 @@
 
                             let popperId = null;
 
-                            const loginAction = res.row ? "upp" : "add";
+                            const loginAction = ref(res.row ? "upp_" : "add");
                             let loginRow = res.row || {};
                             loginRow.name = selectRow.name;
                             loginRow.login_pass = '';
@@ -218,9 +218,9 @@
                                     label: '删除登录账户',
                                     disabled: false,
                                     click: async (el) => {
-                                        console.log("删除登录账户",el);
+                                        console.log("删除登录账户", el);
                                         YqMessageBox.confirm({
-                                            el: el.target,
+                                            el: el,
                                             top: 25,
                                             left: 0,
                                             message: '您确定要删除登录账号吗？',
@@ -251,10 +251,14 @@
                                 titleMaxWidth: 200,
                                 editLinks: _editLinks,
                             }, (async (row) => {
-                                const hashed = await PasswordEncoder.passwdHash(row.login_pass);
-                                row.sid = selectRow.sid;
-                                row.login_pass = hashed || '';
-                                await saveLoginInfo(loginAction, row);
+                                if (row.login_pass) {
+                                    const hashed = await PasswordEncoder.passwdHash(row.login_pass);
+                                    row.sid = selectRow.sid;
+                                    row.login_pass = hashed || '';
+                                } else {
+                                    delete row.login_pass;
+                                }
+                                await saveLoginInfo(loginAction.value, row);
                             }));
                         }
                     }, {
@@ -272,7 +276,7 @@
                                 message: '您确定要清理登录缓存吗？',
                                 title: '清理登录缓存',
                                 type: 'warning',
-                                el: e.target,
+                                el: e,
                             }).then(async () => {
                                 await yqData.clearCache("login:");
                             }).catch(() => {

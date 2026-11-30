@@ -1,0 +1,298 @@
+<style>
+    .yqmb { border: 1px solid #e9ecef; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); background: #fff; overflow: hidden; margin: 20px 0; }
+    .yqmb .card-header { background: linear-gradient(135deg, #0d6efd 0%, #4f9bff 100%); color: #fff; border-bottom: 1px solid #e9ecef; padding: 14px 20px; font-weight: 600; }
+    .yqmb .card-header i { margin-right: 6px; color: #fff; }
+    .yqmb .card-body { padding: 20px; }
+    .yqmb .form-label { font-weight: 500; color: #495057; margin-bottom: 6px; }
+    .yqmb .form-label .required { color: #dc3545; margin-left: 2px; }
+    .yqmb .form-control { border-radius: 5px; padding: 8px 12px; border: 1px solid #ced4da; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+    .yqmb .form-control:focus { border-color: #86b7fe; box-shadow: 0 0 0 3px rgba(13,110,253,0.12); }
+    .yqmb textarea[name="msg"] { resize: vertical; min-height: 120px; }
+    .yqmb button[name="submit"] { border-radius: 6px; padding: 9px 28px; font-weight: 600; background: linear-gradient(135deg, #0d6efd 0%, #4f9bff 100%); border: none; box-shadow: 0 3px 8px rgba(13,110,253,0.3); transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease; }
+    .yqmb button[name="submit"]:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(13,110,253,0.4); }
+    .yqmb button[name="submit"]:disabled { opacity: 0.65; cursor: not-allowed; transform: none; box-shadow: none; }
+    .yqmb .mb-field { position: relative; }
+    .yqmb .mb-error { display: none; font-size: 0.85rem; color: #dc3545; margin-top: 4px; }
+    .yqmb .mb-field.has-error .mb-error { display: block; }
+    .yqmb .mb-field.has-error .form-control { border-color: #dc3545; }
+    .yqmb .mb-field.has-success .form-control { border-color: #198754; }
+    .yqmb .mb-counter { font-size: 0.8rem; color: #6c757d; text-align: right; margin-top: 4px; }
+    .yqmb .mb-counter.near-limit { color: #e67e22; }
+    .yqmb .mb-counter.at-limit { color: #dc3545; }
+    .yqmb [name="status"] { font-size: 0.9rem; }
+    .yqmb [name="tip"] { color: #6c757d !important; font-weight: normal; }
+    .yqmb .mb-notice { background: linear-gradient(135deg, #eef5ff 0%, #f8f9fa 100%); border: 1px solid #d0e3ff; border-radius: 6px; padding: 12px 16px; margin-bottom: 18px; color: #495057; font-size: 0.92rem; line-height: 1.6; display: flex; align-items: flex-start; gap: 10px; }
+    .yqmb .mb-notice i { color: #0d6efd; font-size: 1.05rem; margin-top: 2px; flex-shrink: 0; }
+    .yqmb .mb-notice strong { color: #0d6efd; font-weight: 600; }
+    /* 左右两列布局：左图右表单 */
+    .yqmb .yqmb-grid { display: flex; gap: 24px; align-items: stretch; }
+    .yqmb .yqmb-media { flex: 0 0 38%; position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.12); min-height: 300px; background: linear-gradient(135deg, #eef5ff, #f8f9fa); }
+    .yqmb .yqmb-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yqmb .yqmb-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,110,253,0) 55%, rgba(13,110,253,0.22) 100%); pointer-events: none; }
+    .yqmb .yqmb-form { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+    @media (max-width: 768px) {
+        .yqmb .yqmb-grid { flex-direction: column; gap: 18px; }
+        .yqmb .yqmb-media { flex: none; min-height: 180px; }
+    }
+</style>
+<div class="card yqmb">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <span><i class="bi bi-chat-left-text"></i> 留言板</span>
+        <small name="tip"></small>
+    </div>
+    <div class="card-body">
+        <div class="mb-notice">
+            <i class="bi bi-info-circle"></i>
+            <div><strong>欢迎留言</strong> — 如有疑问、合作意向或需要帮助，欢迎随时留言告知，我们将尽快与您联系。</div>
+        </div>
+        <div class="yqmb-grid">
+            <div class="yqmb-media">
+                <img src="/images/oceandeng.jpg" alt="留言板">
+            </div>
+            <form name="mb-form" novalidate class="yqmb-form">
+            <div class="mb-3 mb-field">
+                <label class="form-label">姓名<span class="required">*</span></label>
+                <input type="text" class="form-control" name="name" maxlength="50" placeholder="请输入您的姓名">
+                <div class="mb-error"></div>
+            </div>
+            <div class="mb-3 mb-field">
+                <label class="form-label">联系电话</label>
+                <input type="text" class="form-control" name="phone" maxlength="11" placeholder="选填，请输入11位手机号码">
+                <div class="mb-error"></div>
+            </div>
+            <div class="mb-3 mb-field">
+                <label class="form-label">留言内容<span class="required">*</span></label>
+                <textarea class="form-control" name="msg" rows="5" maxlength="500" placeholder="请输入留言内容（不少于10字）"></textarea>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="mb-error" style="margin-top:0"></div>
+                    <div class="mb-counter ms-auto">0 / 500</div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mt-4">
+                <span name="status"></span>
+                <button type="submit" class="btn btn-primary" name="submit">提交留言</button>
+            </div>
+        </form>
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        var api = '/api/cms_mb.json';
+        var MIN_MSG_LEN = 10;
+        var MAX_MSG_LEN = 500;
+        var MAX_NAME_LEN = 50;
+        var MAX_PHONE_LEN = 11;
+        // 手机号正则：1开头，第二位3-9，共11位
+        var PHONE_REGEX = /^1[3-9]\d{9}$/;
+
+        function initYqmb(root) {
+            var form = root.querySelector('form[name="mb-form"]');
+            if (!form) return;
+
+            var nameEl   = root.querySelector('[name="name"]');
+            var phoneEl  = root.querySelector('[name="phone"]');
+            var msgEl    = root.querySelector('[name="msg"]');
+            var submitBtn = root.querySelector('button[name="submit"]');
+            var statusEl = root.querySelector('[name="status"]');
+            var tipEl    = root.querySelector('[name="tip"]');
+            var counterEl = root.querySelector('.mb-counter');
+
+            // 每个 mb-field 对应一个输入控件
+            var fieldName  = nameEl.closest('.mb-field');
+            var fieldPhone = phoneEl.closest('.mb-field');
+            var fieldMsg   = msgEl.closest('.mb-field');
+            var errName  = fieldName.querySelector('.mb-error');
+            var errPhone = fieldPhone.querySelector('.mb-error');
+            var errMsg   = fieldMsg.querySelector('.mb-error');
+
+            function setStatus(text, cls) {
+                statusEl.className = cls || '';
+                statusEl.textContent = text || '';
+            }
+
+            function setFieldError(fieldEl, errEl, msg) {
+                if (msg) {
+                    fieldEl.classList.remove('has-success');
+                    fieldEl.classList.add('has-error');
+                    errEl.textContent = msg;
+                } else {
+                    fieldEl.classList.remove('has-error');
+                    if (fieldEl.querySelector('.form-control').value.trim()) {
+                        fieldEl.classList.add('has-success');
+                    } else {
+                        fieldEl.classList.remove('has-success');
+                    }
+                    errEl.textContent = '';
+                }
+            }
+
+            function validateName() {
+                var v = nameEl.value.trim();
+                if (!v) {
+                    setFieldError(fieldName, errName, '请输入姓名');
+                    return false;
+                }
+                if (v.length < 2) {
+                    setFieldError(fieldName, errName, '姓名至少2个字符');
+                    return false;
+                }
+                if (v.length > MAX_NAME_LEN) {
+                    setFieldError(fieldName, errName, '姓名不能超过' + MAX_NAME_LEN + '个字符');
+                    return false;
+                }
+                setFieldError(fieldName, errName, '');
+                return true;
+            }
+
+            function validatePhone() {
+                var v = phoneEl.value.trim();
+                if (!v) {
+                    setFieldError(fieldPhone, errPhone, '');
+                    return true;
+                }
+                if (v.length !== 11) {
+                    setFieldError(fieldPhone, errPhone, '请输入11位手机号码');
+                    return false;
+                }
+                if (!PHONE_REGEX.test(v)) {
+                    setFieldError(fieldPhone, errPhone, '请输入正确的手机号码');
+                    return false;
+                }
+                setFieldError(fieldPhone, errPhone, '');
+                return true;
+            }
+
+            function validateMsg() {
+                var v = msgEl.value.trim();
+                if (!v) {
+                    setFieldError(fieldMsg, errMsg, '请输入留言内容');
+                    return false;
+                }
+                if (v.length < MIN_MSG_LEN) {
+                    setFieldError(fieldMsg, errMsg, '留言内容不少于' + MIN_MSG_LEN + '字（当前' + v.length + '字）');
+                    return false;
+                }
+                if (v.length > MAX_MSG_LEN) {
+                    setFieldError(fieldMsg, errMsg, '留言内容不能超过' + MAX_MSG_LEN + '字');
+                    return false;
+                }
+                setFieldError(fieldMsg, errMsg, '');
+                return true;
+            }
+
+            function updateCounter() {
+                var len = msgEl.value.length;
+                counterEl.textContent = len + ' / ' + MAX_MSG_LEN;
+                counterEl.classList.remove('near-limit', 'at-limit');
+                if (len >= MAX_MSG_LEN) {
+                    counterEl.classList.add('at-limit');
+                } else if (len >= MAX_MSG_LEN - 50) {
+                    counterEl.classList.add('near-limit');
+                }
+            }
+
+            function validateAll() {
+                var ok1 = validateName();
+                var ok2 = validatePhone();
+                var ok3 = validateMsg();
+                return ok1 && ok2 && ok3;
+            }
+
+            function loadInfo() {
+                return fetch(api + '?action=info', { credentials: 'same-origin' })
+                    .then(function (r) { return r.json(); })
+                    .then(function (res) {
+                        if (res.error !== 0) {
+                            throw new Error(res.info || '加载留言失败');
+                        }
+                        if (res.rows && res.rows.length > 0) {
+                            var row = res.rows[0];
+                            nameEl.value = row.name || '';
+                            phoneEl.value = row.phone || '';
+                            msgEl.value = row.body || '';
+                            submitBtn.textContent = '更新留言';
+                            tipEl.textContent = row.createtime ? '留言时间：' + row.createtime : '您已留言';
+                            updateCounter();
+                        }
+                    })
+                    .catch(function (err) {
+                        setStatus(err.message, 'text-danger');
+                    });
+            }
+
+            // 输入事件实时校验
+            nameEl.addEventListener('input', validateName);
+            phoneEl.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').substring(0, MAX_PHONE_LEN);
+                validatePhone();
+            });
+            msgEl.addEventListener('input', function () {
+                updateCounter();
+                validateMsg();
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                if (!validateAll()) {
+                    setStatus('请修正表单中的错误', 'text-danger');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                setStatus('提交中...', 'text-muted');
+
+                var body = new URLSearchParams({
+                    action: 'submit',
+                    name: nameEl.value.trim(),
+                    phone: phoneEl.value.trim(),
+                    msg: msgEl.value.trim()
+                });
+
+                fetch(api, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                    body: body.toString()
+                })
+                    .then(function (r) { return r.json(); })
+                    .then(function (res) {
+                        if (res.error !== 0) {
+                            throw new Error(res.info || '提交失败');
+                        }
+                        var item = (res.rows && res.rows.length > 0) ? res.rows[0] : null;
+                        if (item && item.error !== 0) {
+                            throw new Error(item.info || '提交失败');
+                        }
+                        return loadInfo().then(function () {
+                            setStatus('留言提交成功！', 'text-success');
+                        });
+                    })
+                    .catch(function (err) {
+                        setStatus(err.message, 'text-danger');
+                    })
+                    .finally(function () {
+                        submitBtn.disabled = false;
+                    });
+            });
+
+            // 初始化
+            loadInfo();
+            updateCounter();
+        }
+
+        // DOMContentLoaded 后遍历所有 .yqmb 容器分别初始化
+        function bootstrap() {
+            var roots = document.querySelectorAll('.yqmb');
+            for (var i = 0; i < roots.length; i++) {
+                initYqmb(roots[i]);
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrap);
+        } else {
+            bootstrap();
+        }
+    })();
+</script>

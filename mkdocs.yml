@@ -1,6 +1,6 @@
 site_name: 远齐低代码开发平台 UIEIP
 site_description: Go 单文件、模型驱动的企业级低代码平台：数据建模、表单、权限、流程、单点登录、门户与 AI 知识库
-repo_url: https://github.com/uieip/yuanqi-open
+repo_url: https://gitee.com/uieip/yuanqi-open
 repo_name: uieip/yuanqi-open
 docs_dir: docs
 copyright: Copyright &copy; 2026 远齐科技 · MIT License
@@ -31,12 +31,9 @@ theme:
 
 extra:
   social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/uieip/yuanqi-open
-      name: GitHub
     - icon: fontawesome/solid/code-branch
       link: https://gitee.com/uieip/yuanqi-open
-      name: Gitee 镜像
+      name: Gitee 仓库
 
 nav:
   - 首页: index.md

@@ -22,7 +22,7 @@
     <!-- 使用ES模块 -->
     <script>
         const { createApp, onMounted, ref, computed } = Vue;
-        const { initTheme, YqWindowApi, yqData, YqDataPub, YqMessageBox, PasswordEncoder, YqDataGrid  } = YqwinPlus;
+        const { initTheme, YqWindowApi, yqData, YqDataPub, YqMessageBox, PasswordEncoder, YqDataGrid } = YqwinPlus;
         initTheme();
 
         <uieip type="tmpl" value="model.params"></uieip>
@@ -49,6 +49,13 @@
                         ...mainParams.tb,
                         loadTitles: true,
                         loadData: true,
+                        setting: true,
+                        beforeEdit: async (action, row, params) => {
+                            if (action === "add") {
+                                row.time = new Date();
+                            }
+                            return { cancel: false, row: row }
+                        },
                         beforeSetTitles: async (titles) => {
                             return Promise.resolve(titles);
                         },

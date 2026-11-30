@@ -1,13 +1,7 @@
-var test_fun = {
+const test_fun = {
     add: function (row, userid, username, callback) {
-        row.c_userid = userid;
-        row.c_username = username;
-        row.createtime = test_fun.formatDate(new Date());
-        row.m_userid = userid;
-        row.m_username = username;
-        row.modifytime = row.createtime;
-
-        var res = data.action(_dbName, _vName, [{
+        this.setAuditInfo(row, userid, username, true);
+        const res = data.action(_dbName, _vName, [{
             action: "add",
             row: row
         }]);
@@ -15,10 +9,8 @@ var test_fun = {
         callback(res);
     },
     upp: function (row, userid, username, callback) {
-        row.m_userid = userid;
-        row.m_username = username;
-        row.modifytime = test_fun.formatDate(new Date());
-        var res = data.action(_dbName, _vName, [{
+        this.setAuditInfo(row, userid, username);
+        const res = data.action(_dbName, _vName, [{
             action: "upp",
             row: row
         }]);
@@ -26,7 +18,7 @@ var test_fun = {
         callback(res);
     },
     del: function (row, userid, username, callback) {
-        var res = data.action(_dbName, _vName, [{
+        const res = data.action(_dbName, _vName, [{
             action: "del",
             row: row
         }]);
@@ -34,10 +26,8 @@ var test_fun = {
         callback(res);
     },
     state: function (row, userid, username, callback) {
-        row.m_userid = userid;
-        row.m_username = username;
-        row.modifytime = test_fun.formatDate(new Date());
-        var res = data.action(_dbName, _vName, [{
+        this.setAuditInfo(row, userid, username);
+        const res = data.action(_dbName, _vName, [{
             action: "upp_",
             row: row
         }]);
@@ -48,6 +38,18 @@ var test_fun = {
 
         if (typeof page_callback == "function") {
             page_callback(res);
+        }
+    },
+    setAuditInfo: function (row, userid, username, isCreate) {
+        const now = this.formatDate(new Date());
+        row.m_userid = userid;
+        row.m_username = username;
+        row.modifytime = now;
+
+        if (isCreate) {
+            row.c_userid = userid;
+            row.c_username = username;
+            row.createtime = now;
         }
     },
     formatDate: function (date) {

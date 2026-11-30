@@ -11,7 +11,7 @@
     <!-- 引入 highlight.js -->
     <script src="/scripts/marked/highlight.min.js"></script>
     <!-- 引入 yqwin-plus -->
-    <link rel="stylesheet" href="/scripts/yqwin/yqwin-plus.css">
-    <script src="/scripts/yqwin/yqwin-plus.umd.js"></script>
+    <link rel="stylesheet" href="/scripts/yqwin/yqwin-plus.css?v=20261129a">
+    <script src="/scripts/yqwin/yqwin-plus.umd.js?v=20261129a"></script>
     <!-- 主题引导：首屏绘制前同步应用 data-theme 与临界底色，防止主题闪烁 -->
     <script src="/scripts/theme-boot.js"></script>

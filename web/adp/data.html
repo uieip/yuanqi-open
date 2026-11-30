@@ -57,7 +57,7 @@
                                 <yq-data-tree ref="treeRef" v-bind="tableParams"></yq-data-tree>
                             </div>
                         </yq-tab-pane>
-                        <yq-tab-pane label="数据库关系图" icon="fa fa-share-alt" name="tb_rel">
+                        <yq-tab-pane label="数据集" icon="fa fa-share-alt" name="tb_rel">
                             <div style="height: 100%; padding-top: 4px;">
                                 <yq-data-grid ref="tbDiagramRef" v-bind="tbDiagramParams"></yq-data-grid>
                             </div>
@@ -207,11 +207,11 @@
                     const labelDict = ref({
                         "zh-CN": {
                             table: "表",
-                            tb_rel: "表关系",
+                            tb_rel: "数据集",
                         },
                         "en": {
                             table: "Table",
-                            tb_rel: "Table Relation",
+                            tb_rel: "Dataset",
                         },
                     });
 
@@ -389,7 +389,7 @@
                                     message: '确定清除数据库缓存...',
                                     title: '提示',
                                     type: 'message',
-                                    el: e.target,
+                                    el: e,
                                 }).then(async () => {
                                     await yqData.clearCache("data:");
                                 }).catch(() => {
@@ -417,7 +417,7 @@
                             if (!row.sid) {
                                 showEditUrl({
                                     id: db_value.value + "_" + yqUiPub.getShortID(),
-                                    name: "新增关系图",
+                                    name: "新增数据集",
                                     icon: 'fa fa-share-alt',
                                     url: `diagram.html?dbname=${db_value.value}`
                                 });

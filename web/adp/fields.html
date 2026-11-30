@@ -68,7 +68,8 @@
             <yq-con-footer style="padding: 0;">
                 <yq-tabs v-model="activeTab" @tab-click="tabsClick" :label-dict="tabLabelDict">
                     <yq-tab-pane label="模板" name="template">
-                        <div style="padding:4px 0; margin: 0;" class="control-group">
+                        <div style="padding:4px 0; margin: 0;background-color: var(--el-fill-color-light, #f9f9f9)"
+                            class="control-group">
                             <!-- 1-表格 2-Html模板 3-Code代码 -->
                             <yq-menu type="inline" :menu-items="modelMenus"></yq-menu>
                         </div>
@@ -97,6 +98,7 @@
             tb_id: "f9542919-655f-4aae-b82a-f221e8c64427",
             footerH: 260,
         };
+
 
         window.onload = function () {
             const urlParams = new URLSearchParams(window.location.search);
@@ -133,72 +135,72 @@
                     return {
                         tbview: {
                             titles: [{
-                                "name": "db_name",
-                                "ui_title": "数据库",
-                                "fd_type": "nvarchar",
-                                "length": 50,
-                                "decimal": 0,
-                                "ui_type": 2,
-                                "ui_width": 150,
-                                "ui_visible": true,
-                                "ui_readonly": false,
-                                "ui_mask": {}
+                                name: "db_name",
+                                ui_title: "数据库",
+                                fd_type: "nvarchar",
+                                length: 50,
+                                decimal: 0,
+                                ui_type: 2,
+                                ui_width: 150,
+                                ui_visible: true,
+                                ui_readonly: false,
+                                ui_mask: {}
                             },
                             {
-                                "name": "name",
-                                "ui_title": "名称",
-                                "fd_type": "nvarchar",
-                                "length": 50,
-                                "decimal": 0,
-                                "ui_type": 2,
-                                "ui_width": 150,
-                                "ui_visible": true,
-                                "ui_readonly": false,
-                                "ui_mask": {}
+                                name: "name",
+                                ui_title: "名称",
+                                fd_type: "nvarchar",
+                                length: 50,
+                                decimal: 0,
+                                ui_type: 2,
+                                ui_width: 150,
+                                ui_visible: true,
+                                ui_readonly: false,
+                                ui_mask: {}
                             }, {
-                                "name": "describe",
-                                "ui_title": "表描述",
-                                "fd_type": "nvarchar",
-                                "length": 0,
-                                "decimal": 0,
-                                "ui_type": 2,
-                                "ui_width": 150,
-                                "ui_visible": true,
-                                "ui_readonly": false,
-                                "ui_mask": {}
+                                name: "describe",
+                                ui_title: "表描述",
+                                fd_type: "nvarchar",
+                                length: 0,
+                                decimal: 0,
+                                ui_type: 2,
+                                ui_width: 150,
+                                ui_visible: true,
+                                ui_readonly: false,
+                                ui_mask: {}
                             }, {
-                                "name": "tb_name",
-                                "ui_title": "实际表名",
-                                "fd_type": "nvarchar",
-                                "length": 0,
-                                "decimal": 0,
-                                "ui_type": 2,
-                                "ui_width": 150,
-                                "ui_visible": true,
-                                "ui_readonly": false,
-                                "ui_mask": {}
+                                name: "tb_name",
+                                ui_title: "实际表名",
+                                fd_type: "nvarchar",
+                                length: 0,
+                                decimal: 0,
+                                ui_type: 2,
+                                ui_width: 150,
+                                ui_visible: true,
+                                ui_readonly: false,
+                                ui_mask: {}
                             }, {
-                                "name": "vi_name",
-                                "ui_title": "视图名称",
-                                "fd_type": "nvarchar",
-                                "length": 0,
-                                "decimal": 0,
-                                "ui_type": 2,
-                                "ui_width": 150,
-                                "ui_visible": true,
-                                "ui_readonly": false,
-                                "ui_mask": {}
+                                name: "vi_name",
+                                ui_title: "视图名称",
+                                fd_type: "nvarchar",
+                                length: 0,
+                                decimal: 0,
+                                ui_type: 2,
+                                ui_width: 150,
+                                ui_visible: true,
+                                ui_readonly: false,
+                                ui_mask: {}
                             }, {
-                                "name": "proc",
-                                "ui_title": "存储过程",
-                                "fd_type": "nvarchar",
-                                "length": 0,
-                                "decimal": 0,
-                                "ui_type": 2,
-                                "ui_width": 150,
-                                "ui_visible": true,
-                                "ui_readonly": false,
-                                "ui_mask": {}
+                                name: "proc",
+                                ui_title: "存储过程",
+                                fd_type: "nvarchar",
+                                length: 0,
+                                decimal: 0,
+                                ui_type: 2,
+                                ui_width: 150,
+                                ui_visible: true,
+                                ui_readonly: false,
+                                ui_mask: {}
                             }
                             ],
                             model: `
@@ -287,6 +289,11 @@
                         isEdit: false,
                         isSimple: false,
                         isSeek: false,
+                        linkField: ["describe"],
+                        beforeEdit: async (action, row, params) => {
+                            modelBtnActive.value.upp();
+                            return { cancel: true, row }
+                        }
                     });
 
                     const tbfk = ref({
@@ -324,6 +331,7 @@
                         editLinks: [],
                         isSimple: false,
                         isSeek: false,
+                        linkField: ["field_name"],
                     });
 
                     const transShow = (event) => {
@@ -332,7 +340,7 @@
                         let left = -50;
                         let editH = height - 113;
                         const s = YqWindowApi.show({
-                            containerRef: event.target,
+                            containerRef: event,
                             placement: 'popper',
                             title: "语言",
                             width: 625,
@@ -455,7 +463,7 @@
                                     message: '确定清理缓存...',
                                     title: '提示',
                                     type: 'message',
-                                    el: e.target,
+                                    el: e,
                                 }).then(async () => {
                                     await yqData.clearCache("ui:" + mainParams.tbname + ":");
                                 }).catch(() => {
@@ -857,6 +865,39 @@
                 </tbody>
             </table>`;
 
+                    /**
+                     * 弹窗尺寸变化（如点击右上角全屏按钮）时，把内容容器实际高度写入窗口参数，
+                     * 供 YqTableEdit 等需要数值高度的组件使用。
+                     * 通过 YqWindowApi.setParams 传递，iframe 内弹窗委托父窗口渲染时同样生效。
+                     */
+                    const bindDialogResize = (elGetter, paramKey, idGetter, parent) => {
+                        let observer = null;
+                        const sync = () => {
+                            const el = elGetter();
+                            const id = idGetter();
+                            if (!el || !id) return;
+                            const h = el.clientHeight;
+                            if (h > 0) {
+                                YqWindowApi.setParams(id, { [paramKey]: h }, parent);
+                            }
+                        };
+                        return {
+                            setup: () => {
+                                const el = elGetter();
+                                if (!el) return;
+                                const RO = el.ownerDocument?.defaultView?.ResizeObserver;
+                                if (!RO) return;
+                                observer = new RO(sync);
+                                observer.observe(el);
+                                sync();
+                            },
+                            destroy: () => {
+                                if (observer) observer.disconnect();
+                                observer = null;
+                            }
+                        };
+                    };
+
                     const tableOpen = (action) => {
                         popoverVisible.value = true
 
@@ -1134,6 +1175,8 @@
 
 
                         let popperId = ''
+                        let tableWrapEl = null
+                        const tableResize = bindDialogResize(() => tableWrapEl, 'editTableHeight', () => popperId, parent)
 
                         const content = {
                             h: 'div',
@@ -1141,6 +1184,10 @@
                                 style: {
                                     padding: '0 5px',
                                     background: 'var(--wb-sidebar)',
+                                    height: '100%',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    boxSizing: 'border-box',
                                 }
                             },
                             children: [{
@@ -1148,6 +1195,7 @@
                                 props: {
                                     style: {
                                         padding: '0',
+                                        flex: '0 0 auto',
                                     }
                                 },
                                 children: {
@@ -1164,25 +1212,23 @@
                                 }
                             }, {
                                 h: 'div',
+                                ref: (el) => {
+                                    tableWrapEl = el;
+                                },
                                 props: {
                                     style: {
                                         padding: '0px',
+                                        flex: '1 1 0',
+                                        minHeight: '0',
                                     }
                                 },
                                 children: {
-                                    h: 'YqTableEdit',
+                                    h: 'YqQueue',
                                     props: {
                                         titles: _titles,
                                         rows: _model,
                                         isEdit: true,
-                                        editType: 0,
-                                        mini: true,
-                                        add: false,
-                                        copy: false,
-                                        del: false,
-                                        move: true,
-                                        height: rect.height - 90,
-                                        border: false,
+                                        height: (ws) => ws.editTableHeight || (rect.height - 90),
                                         'onUpdate:rows': (val) => {
                                             _model = val;
                                         },
@@ -1197,7 +1243,8 @@
                                 style: {
                                     display: 'flex',
                                     justifyContent: 'flex-end',
-                                    gap: '8px'
+                                    gap: '8px',
+                                    paddingTop: '8px',
                                 }
                             },
                             children: [{
@@ -1245,12 +1292,19 @@
                             width: rect.width,
                             height: rect.height,
                             fullscreen: false,
+                            canFullscreen: true,
                             type: 'param',
                             content: content,
                             overflow: 'auto',
                             showFooter: true,
                             children: children,
-                            parent: parent
+                            parent: parent,
+                            onOpened: () => {
+                                tableResize.setup();
+                            },
+                            onClosed: () => {
+                                tableResize.destroy();
+                            }
                         }
 
                         popperId = YqWindowApi.show(options);
@@ -1271,8 +1325,8 @@
                             height: window.top ? (window.top.innerHeight - 35) : (window.innerHeight - 35),
                         };
                         //console.log('rect', rect);
-                        if (rect.width > 1500) rect.width = 1500;
-                        if (rect.height > 950) rect.height = 950;
+                        if (rect.width > 1200) rect.width = 1200;
+                        if (rect.height > 750) rect.height = 750;
 
                         let _row = {}
                         let _model = '';
@@ -1299,6 +1353,10 @@
                                 style: {
                                     padding: '0 5px',
                                     background: 'var(--wb-sidebar)',
+                                    height: '100%',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    boxSizing: 'border-box',
                                 }
                             },
                             children: [{
@@ -1306,6 +1364,7 @@
                                 props: {
                                     style: {
                                         padding: '0',
+                                        flex: '0 0 auto',
                                     }
                                 },
                                 children: {
@@ -1325,7 +1384,8 @@
                                 props: {
                                     style: {
                                         padding: '0px',
-                                        height: (rect.height - 88) + 'px',
+                                        flex: '1 1 0',
+                                        minHeight: '0',
                                     }
                                 },
                                 children: {
@@ -1348,7 +1408,8 @@
                                 style: {
                                     display: 'flex',
                                     justifyContent: 'flex-end',
-                                    gap: '8px'
+                                    gap: '8px',
+                                    paddingTop: '8px',
                                 }
                             },
                             children: [{
@@ -1394,6 +1455,7 @@
                             width: rect.width,
                             height: rect.height,
                             fullscreen: false,
+                            canFullscreen: true,
                             type: 'param',
                             content: content,
                             overflow: 'auto',
@@ -1447,6 +1509,10 @@
                                 style: {
                                     padding: '0 5px',
                                     background: 'var(--wb-sidebar)',
+                                    height: '100%',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    boxSizing: 'border-box',
                                 }
                             },
                             children: [{
@@ -1454,6 +1520,7 @@
                                 props: {
                                     style: {
                                         padding: '0',
+                                        flex: '0 0 auto',
                                     }
                                 },
                                 children: {
@@ -1474,7 +1541,8 @@
                                 props: {
                                     style: {
                                         padding: '0px',
-                                        height: (rect.height - 88) + 'px',
+                                        flex: '1 1 0',
+                                        minHeight: '0',
                                     }
                                 },
                                 children: {
@@ -1504,7 +1572,8 @@
                                 style: {
                                     display: 'flex',
                                     justifyContent: 'flex-end',
-                                    gap: '8px'
+                                    gap: '8px',
+                                    paddingTop: '8px',
                                 }
                             },
                             children: [{
@@ -1550,6 +1619,7 @@
                             width: rect.width,
                             height: rect.height,
                             fullscreen: false,
+                            canFullscreen: true,
                             type: 'param',
                             content: content,
                             overflow: 'auto',

@@ -5,7 +5,7 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqResource 测试页面</title>
     <style>
@@ -58,8 +58,9 @@
         </div>
     </div>
 
+    <!-- 使用ES模块 -->
     <script>
-        const { createApp, ref } = Vue;
+        const { createApp, ref, computed } = Vue;
         const { initTheme, YqResource } = YqwinPlus;
         initTheme();
 

@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>Document</title>
     <style>
@@ -33,6 +33,8 @@
             inactive-text="隐藏复选框" :disabled="isEdit"></el-switch> |
         <el-switch v-model="change" :disabled="true" :active-value="true" :inactive-value="false" active-text="改变"
             inactive-text="未改变"></el-switch> |
+        <el-switch v-model="resizable" :active-value="true" :inactive-value="false" active-text="列宽可调整"
+            inactive-text="列宽固定"></el-switch> |
         <p></p>
         titles <el-select v-model="changeTitle" placeholder="请选择" style="width: 120px;" @change="changeTitles">
             <el-option v-for="item in titles_all" :key="item.name" :label="item.name" :value="item.value"></el-option>
@@ -56,7 +58,7 @@
         <div style="height: 40vh;width: 100%;  overflow: auto;">
             <yq-table ref="tableRef" :is-demo="isDemo" :titles="titles" v-model:rows="rows" :base-rows="baseRows"
                 v-model:fkrows="fkrows" :is-edit="isEdit" :rownumbers="rownumbers" :frozen-num="frozenNumInt"
-                :check-box-col="checkBoxCol" :key-id="keyId" :selected="selected" @row-click="handleRowClick"
+                :check-box-col="checkBoxCol" :key-id="keyId" :selected="selected" :resizable="resizable" @row-click="handleRowClick"
                 @row-select="handleRowSelect"
                 @select-change="handleSelectChange" @change="handleChange" ></yq-table>
         </div>
@@ -76,7 +78,7 @@
         </div>
     </div>
     <script>
-        const { createApp, ref, computed, watch } = Vue;
+        const { createApp, ref, computed, watch, h } = Vue;
         const { initTheme, YqTable, YqEditMenu, YqPopperShow } = YqwinPlus;
         initTheme();
 
@@ -97,7 +99,9 @@
                     checkBoxCol: true,
                     keyId: 'sid',
 
-                    change: false
+                    change: false,
+
+                    resizable: false
                 }
             },
             setup() {
@@ -514,9 +518,9 @@
                         "richbox": "Richbox-8",
                         "combobox": 1,
                         "foreignkey": "foreignkey-5",
-                        "treeselect1": 2,
-                        "treeselect2": 201,
-                        "treeselect3": 20101,
+                        "treeselect1": 1,
+                        "treeselect2": 101,
+                        "treeselect3": 10101,
                         "numberbox": 101.01,
                         "numberspinner": 9
                     },
@@ -853,7 +857,7 @@
                 ];
                 const rows_3 = [];
 
-                const changeTitle = ref("titles_3");
+                const changeTitle = ref("titles_1");
                 const titles_all = computed(() => {
                     return [
                         { name: "titles_1", value: "titles_1", titles: titles_1 },
@@ -864,7 +868,7 @@
                     titles.value = titles_all.value.find(item => item.value === changeTitle.value).titles;
                 }
 
-                const changeRow = ref("rows_3")
+                const changeRow = ref("rows_1")
                 const rows_all = computed(() => {
                     return [
                         { name: "rows_1", value: "rows_1", rows: rows_1 },
@@ -876,8 +880,8 @@
                     rows.value = rows_all.value.find(item => item.value === changeRow.value).rows
                 }
 
-                const titles = ref(titles_3);
-                const rows = ref(rows_3);
+                const titles = ref(titles_1);
+                const rows = ref(rows_1);
                 watch(() => rows.value, (newValue) => {
                     console.log("newValue", newValue);
 
@@ -1080,7 +1084,7 @@
                 }
             }
         })
-        //app.use(ElementPlus, { locale: zhCn })
+        //app.use(ElementPlus)
         app.use(ElementPlus)
         app.mount('#app')
     </script>

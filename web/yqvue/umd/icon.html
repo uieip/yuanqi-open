@@ -21,7 +21,6 @@
       width: 100vw;
       height: 100vh;
       overflow-y: auto;
-      overflow-x: hidden;
     }
   </style>
 </head>
@@ -66,10 +65,10 @@
       </div>
     </div>
   </div>
+  <!-- 使用ES模块 -->
   <script>
     const { createApp, ref } = Vue;
-    const { initTheme, YqIcon } = YqwinPlus;
-    const { ElMessage } = ElementPlus;
+    const { YqIcon, initTheme } = YqwinPlus;
     initTheme();
 
     /**

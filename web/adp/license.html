@@ -71,7 +71,7 @@
                                         message: '确定清理应用缓存...',
                                         title: '提示',
                                         type: 'message',
-                                        el: e.target,
+                                        el: e,
                                     }).then(async () => {
                                         await yqData.clearCache("license:");
                                     }).catch(() => {

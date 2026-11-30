@@ -5,7 +5,7 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqMenu 测试页面</title>
     <style>
@@ -48,9 +48,10 @@
         </div>
     </div>
 
+    <!-- 使用ES模块 -->
     <script>
         const { createApp, ref } = Vue;
-        const { initTheme, YqMenu, i18n } = YqwinPlus;
+        const { initTheme, YqMenu } = YqwinPlus;
         initTheme();
 
         const app = createApp({
@@ -100,7 +101,7 @@
                         name: "addpath",
                         label: "新建文件夹",
                         toptip: "新建文件夹",
-                        icon: "fa fa-home",
+                        icon: "fa fa-folder",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -110,7 +111,7 @@
                         name: "addfile",
                         label: "新建文件",
                         toptip: "新建文件",
-                        icon: "fa fa-home",
+                        icon: "fa fa-file",
                         type: "primary",
                         disabled: () => {
                             return true
@@ -120,7 +121,7 @@
                         name: "rename",
                         label: "重命名",
                         toptip: "重命名",
-                        icon: "fa fa-home",
+                        icon: "fa fa-edit",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -130,7 +131,7 @@
                         name: "delete",
                         label: "删除",
                         toptip: "删除",
-                        icon: "fa fa-home",
+                        icon: "fa fa-trash",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -143,7 +144,7 @@
                         name: "cut",
                         label: "剪切",
                         toptip: "剪切",
-                        icon: "fa fa-files-o",
+                        icon: "fa fa-cut",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -153,7 +154,7 @@
                         name: "copy",
                         label: "复制",
                         toptip: "复制",
-                        icon: "fa fa-files-o",
+                        icon: "fa fa-copy",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -163,7 +164,7 @@
                         name: "paste",
                         label: "粘贴",
                         toptip: "粘贴",
-                        icon: "fa fa-files-o",
+                        icon: "fa fa-paste",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -176,7 +177,7 @@
                         name: "refresh",
                         label: "刷新",
                         toptip: "刷新",
-                        icon: "fa fa-files-o",
+                        icon: "fa fa-refresh",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -186,7 +187,7 @@
                         name: "viewfile",
                         label: "查看文件",
                         toptip: "查看文件",
-                        icon: "fa fa-files-o",
+                        icon: "fa fa-magnifying-glass",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -196,7 +197,7 @@
                         name: "uploadfile",
                         label: "上传文件",
                         toptip: "上传文件",
-                        icon: "fa fa-files-o",
+                        icon: "fa fa-upload",
                         type: "primary",
                         disabled: () => {
                             return false
@@ -206,13 +207,13 @@
                         name: "more",
                         label: "更多..",
                         toptip: "更多..",
-                        icon: "fa fa-files-o",
+                        icon: "fa fa-ellipsis",
                         type: "primary",
                         children: [{
                             name: "copypath",
                             label: "复制路径",
                             toptip: "复制路径",
-                            icon: "fa fa-files-o",
+                            icon: "fa fa-copy",
                             type: "primary",
                             disabled: () => {
                                 return false
@@ -222,7 +223,7 @@
                             name: "minjs",
                             label: "js=>min",
                             toptip: "js=>min",
-                            icon: "fa fa-files-o",
+                            icon: "fa fa-file-zipper",
                             type: "primary",
                             disabled: () => {
                                 return false
@@ -232,7 +233,7 @@
                             name: "mincss",
                             label: "css=>min",
                             toptip: "css=>min",
-                            icon: "fa fa-files-o",
+                            icon: "fa fa-file-csv",
                             type: "primary",
                             disabled: () => {
                                 return false
@@ -242,7 +243,7 @@
                             name: "tomin",
                             label: "=>min",
                             toptip: "=>min",
-                            icon: "fa fa-files-o",
+                            icon: "fa fa-journal-whills",
                             type: "primary",
                             disabled: () => {
                                 return false
@@ -259,7 +260,6 @@
             }
         });
 
-        app.use(i18n);
         app.use(ElementPlus);
 
         app.mount('#app');

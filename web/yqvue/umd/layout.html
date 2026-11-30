@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
   <title>YQWIN-Plus 页面框架组件测试</title>
   <!-- 引入基础样式 -->
@@ -33,10 +33,12 @@
         :default-tabs="defaultTabs" :is-multi-tab="isMultiTab"></yq-layout>
     </div>
   </div>
+  <!-- 使用ES模块 -->
   <script>
     const { ref, onMounted, createApp } = Vue;
-    const { initTheme, YqLayout, YqDb, YqMenuUtils, i18n } = YqwinPlus;
+    const { initTheme, YqLayout, YqDb, YqMenuUtils, YqWindowApi, i18n } = YqwinPlus;
     const { ElMessage } = ElementPlus;
+
     initTheme();
 
     const app = createApp({
@@ -220,6 +222,7 @@
 
     // 将app暴露到全局作用域，以便其他脚本可以访问
     window.app = app
+
   </script>
 </body>
 

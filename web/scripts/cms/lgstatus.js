@@ -1,7 +1,7 @@
 const tongji_show = false;   // 是否显示统计信息
 const tongji_name = "";
 let tongji_url = "http://localhost:8011/";
-const tongji_blackicon = "/img/avatar.png";
+const tongji_blackicon = "/images/userdemo.png";
 
 // 评论编辑器组件
 function createCommentEditor(opts) {
@@ -297,6 +297,17 @@ async function tongjiAction(cookieid, usertag, data, images) {
     return res;
 }
 
+//写入统计数量：模板内含 .count 占位时只更新数字，保留图标
+function setTongjiValue(el, value) {
+    const text = value === undefined || value === null ? "" : value;
+    const countEl = el.querySelector(".count");
+    if (countEl) {
+        countEl.textContent = text;
+    } else {
+        el.innerHTML = text;
+    }
+}
+
 //获取统计数量信息
 async function getTongjiList(cookieid, usertag) {
     const tongjiList = document.querySelectorAll('.uieip-tongji-list');
@@ -363,7 +374,7 @@ async function getTongjiList(cookieid, usertag) {
             }
 
             // 防止服务端未返回对应 value 时显示 "undefined"
-            _item3.innerHTML = _item.value[actionName] ?? "";
+            setTongjiValue(_item3, _item.value[actionName]);
 
             if (actionName === "view") {
                 continue;
@@ -398,7 +409,7 @@ async function getTongjiList(cookieid, usertag) {
 
                     if (res2.error === 0) {
                         target.classList.toggle("active", !!res2.status);
-                        target.innerHTML = res2[action];
+                        setTongjiValue(target, res2[action]);
                     } else {
                         console.log(res2);
                     }
@@ -694,7 +705,7 @@ function setTongjiComment_row(cookieid, usertag, $item, row) {
               <span class="time">${escapeHtml(row.m_time)}</span>
               `;
     if (usertag) {
-        _html += `      <span class="dianzan glyphicon glyphicon-thumbs-up"></span>
+        _html += `      <span class="dianzan"><i class="bi ${row.islike ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'}" aria-hidden="true"></i><span class="like-label"></span></span>
                       <div class="dropdown">
             <button class="btn btn-default btn-xs dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               <span class="bi bi-caret-down-fill"></span>
@@ -705,7 +716,7 @@ function setTongjiComment_row(cookieid, usertag, $item, row) {
             </ul>
           </div>`;
     } else {
-        _html += `      <span class="dianzan glyphicon glyphicon-thumbs-up"></span>
+        _html += `      <span class="dianzan"><i class="bi ${row.islike ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up'}" aria-hidden="true"></i><span class="like-label"></span></span>
       `;
     }
     _html += `    </div>`;
@@ -834,7 +845,9 @@ function setTongjiComment_row(cookieid, usertag, $item, row) {
     }
 
     $item.querySelectorAll(".dianzan").forEach(function ($dianzan) {
-        $dianzan.textContent = row.like || "点赞";
+        let $likeIcon = $dianzan.querySelector(".bi");
+        let $likeLabel = $dianzan.querySelector(".like-label");
+        $likeLabel.textContent = row.like || "点赞";
         if (!usertag) {
             $dianzan.title = "点赞";
             $dianzan.addEventListener("click", async function () {
@@ -856,7 +869,9 @@ function setTongjiComment_row(cookieid, usertag, $item, row) {
             if (res2.error === 0) {
                 row.islike = res2.status;
                 row.like = res2.like;
-                $dianzan.textContent = res2.like || "点赞";
+                $likeLabel.textContent = res2.like || "点赞";
+                $likeIcon.classList.toggle("bi-hand-thumbs-up", !res2.status);
+                $likeIcon.classList.toggle("bi-hand-thumbs-up-fill", !!res2.status);
                 $dianzan.title = res2.status ? "取消点赞" : "点赞";
                 $dianzan.classList.toggle("active", res2.status);
             } else {
@@ -1025,16 +1040,16 @@ function openImagePreview(src, alt) {
 
 //页面编辑（纯JS）
 function _modal_file_edit(url) {
-    var _old_overflow = document.body.style.overflow;
+    const _old_overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     //隐藏右上角的"模板编辑"入口，避免遮挡弹窗
-    var adminEditDiv = document.getElementById("adminedit_div");
+    let adminEditDiv = document.getElementById("adminedit_div");
     if (adminEditDiv) {
         adminEditDiv.style.display = "none";
     }
-
-    var m_edit = document.querySelector(".modal_file_edit");
+    
+    let m_edit = document.querySelector(".modal_file_edit");
     if (!m_edit) {
         document.body.insertAdjacentHTML("beforeend", `
                 <div class="modal fade modal_file_edit">
@@ -1045,18 +1060,19 @@ function _modal_file_edit(url) {
                 </div>`);
         m_edit = document.querySelector(".modal_file_edit");
     }
-    var _w = Math.min(window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth, 900);
-    var _h = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+    
+    const _w = Math.min(window.innerWidth, 900);
+    const _h = window.innerHeight;
 
     m_edit.style.overflow = "hidden";
-    var modalContent = m_edit.querySelector(".modal-content");
+    const modalContent = m_edit.querySelector(".modal-content");
     modalContent.style.width = _w + "px";
     modalContent.style.height = _h + "px";
 
     modalContent.innerHTML = '<iframe src="' + url + '" style="width: 100%;height:100%;"></iframe>';
 
-    var modalInstance = null;
-    var backdropEl = null;
+    let modalInstance = null;
+    let backdropEl = null;
 
     //点击模态框外部区域关闭
     m_edit.addEventListener("click", function (e) {

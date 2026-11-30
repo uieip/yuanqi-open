@@ -74,7 +74,8 @@
           "name": "服务安装",
           "path": "server-service",
           "file": "document/server/服务安装.md"
-        },{
+        },
+        {
           "name": "服务路由规则",
           "path": "server-wevsvr",
           "file": "document/server/服务路由规则.md"
@@ -134,7 +135,7 @@
       "file": "document/系统架构/概述.md",
       "system": false,
       "subs": [
-          {
+        {
           "name": "组件类型",
           "path": "data-uitypes",
           "file": "document/系统架构/组件类型.md"
@@ -159,7 +160,7 @@
       "subs": [
         {
           "name": "ECMAScript 5.1",
-          "path": "jsvm-0",
+          "path": "jsvm-base",
           "file": "document/脚本语言/ecmascript5.1.md"
         },
         {
@@ -196,6 +197,11 @@
           "name": "资源操作接口",
           "path": "jsvm-resouse",
           "file": "document/脚本语言/资源操作.md"
+        },
+        {
+          "name": "api程序示例",
+          "path": "jsvm-apidemo",
+          "file": "document/脚本语言/api程序示例.md"
         }
       ]
     },
@@ -312,27 +318,32 @@
           "path": "sso-oauth2",
           "file": "document/单点登录/oauth2.md",
           "system": false
-        }, {
+        },
+        {
           "name": "OIDC",
           "path": "sso-oidc",
           "file": "document/单点登录/oidc.md",
           "system": false
-        }, {
+        },
+        {
           "name": "CAS",
           "path": "sso-cas",
           "file": "document/单点登录/cas.md",
           "system": false
-        }, {
+        },
+        {
           "name": "SAML",
           "path": "sso-saml",
           "file": "document/单点登录/saml.md",
           "system": false
-        }, {
+        },
+        {
           "name": "YUANQI SSO",
           "path": "yuanqi-sso",
           "file": "document/单点登录/yuanqi_sso.md",
           "system": false
-        }, {
+        },
+        {
           "name": "LDAP",
           "path": "sso-ldap",
           "file": "document/单点登录/ldap.md",

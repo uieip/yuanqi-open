@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>tree base</title>
     <style>
@@ -27,7 +27,9 @@
         <el-input v-model="frozenNum" type="number" placeholder="冻结列数" min="0" max="titles.length" step="1"
             style="width: 80px;"></el-input>|
         <el-switch v-model="checkBoxCol" active-value="true" inactive-value="false" active-text="显示复选框"
-            inactive-text="隐藏复选框" v-show="!isEditBool"></el-switch>
+            inactive-text="隐藏复选框" v-show="!isEditBool"></el-switch> |
+        <el-switch v-model="resizable" active-value="true" inactive-value="false" active-text="列宽可调整"
+            inactive-text="列宽固定"></el-switch>
         <p>-------------------------------------</p>
         titles <el-select v-model="changeTitle" placeholder="请选择" style="width: 120px;" @change="changeTitles">
             <el-option v-for="item in titles_all" :key="item.name" :label="item.name" :value="item.value"></el-option>
@@ -50,7 +52,7 @@
         <div style="height: 40vh;width: 100%;  overflow: auto;">
             <yq-tree ref="treeRef" :is-demo="isDemo" :titles="titles" v-model:rows="rows" v-model:fkrows="fkrows"
                 :is-edit="isEditBool" :default-expand-all="defaultExpandAllBool" :frozen-num="frozenNumInt"
-                :check-box-col="checkBoxColBool" @row-click="handleRowClick"></yq-tree>
+                :check-box-col="checkBoxColBool" :resizable="resizableBool" @row-click="handleRowClick"></yq-tree>
         </div>
         <p>-------------------------------------</p>
         <div style="height: 20vh;width: 100%;  overflow: auto;">
@@ -58,7 +60,7 @@
         </div>
     </div>
     <script>
-        const { createApp, ref, computed, watch } = Vue;
+        const { createApp, ref, computed, watch, h } = Vue;
         const { initTheme, YqTree } = YqwinPlus;
         initTheme();
 
@@ -77,6 +79,7 @@
                     defaultExpandAll: 'true',
                     frozenNum: 1,
                     checkBoxCol: 'true',
+                    resizable: 'false',
                 }
             },
             setup() {
@@ -527,6 +530,9 @@
                 },
                 checkBoxColBool() {
                     return this.checkBoxCol === 'true'
+                },
+                resizableBool() {
+                    return this.resizable === 'true'
                 },
             },
             methods: {

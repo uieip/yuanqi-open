@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>子窗体测试</title>
 <style>
@@ -22,8 +22,9 @@
         <el-button ref="el_button_2" @click="openDrawer2()">打开窗体[vue组件]</el-button>
     </div>
     <script>
-        const { createApp, ref, nextTick } = Vue;
-        const { initTheme, YqWindowApi } = YqwinPlus;
+        const { createApp, h, ref, nextTick } = Vue;
+        const { initTheme, YqAttr, YqWindowApi } = YqwinPlus;
+        const { ElButton } = ElementPlus;
         initTheme();
 
         const titles_2 = [

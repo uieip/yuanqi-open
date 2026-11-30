@@ -60,8 +60,11 @@
                             </yq-con-aside>
                         </yq-container>
                     </yq-tab-pane>
-                    <yq-tab-pane label="AI权限" name="aipower">
+                    <yq-tab-pane label="知识库" name="ai_kbs">
                         <yq-data-grid ref="biKbsRef" v-bind="biKbsProps"></yq-data-grid>
+                    </yq-tab-pane>
+                    <yq-tab-pane label="数据集" name="ai_dataset">
+                        <yq-data-grid ref="aiDatasetRef" v-bind="aiDatasetProps"></yq-data-grid>
                     </yq-tab-pane>
                 </yq-tabs>
             </yq-con-main>
@@ -303,8 +306,8 @@
                 isSimple: false,
                 isSeek: false,
             },
-            bi_kbs_rel: {
-                tbname: "sys_roles_bi_kbs_rel",
+            ai_kbs_rel: {
+                tbname: "sys_roles_ai_kbs_rel",
                 keyId: "sid",
                 bindingKeyId: "roles_id",
                 bindingValue: null,
@@ -330,6 +333,34 @@
                 isSimple: false,
                 isSeek: false,
                 linkField: ["name", "kbs_id"],
+            },
+            ai_dataset_rel: {
+                tbname: "sys_roles_ai_dataset_rel",
+                keyId: "sid",
+                bindingKeyId: "roles_id",
+                bindingValue: null,
+                addWhere: "",
+                order: "queue",
+                editMode: 3,
+                editModeW: 600,
+                editModeH: 450,
+                tempno: 1,
+                editModeNo: 2,
+                loadTitles: false,
+                loadData: false,
+                isPage: false,
+                isEdit: true,
+                copy: false,
+                add: true,
+                upp: true,
+                del: true,
+                isdel: false,
+                isdelEdit: false,
+                move: true,
+                editLoadData: true,
+                isSimple: false,
+                isSeek: false,
+                linkField: ["dataset_id","describe"],
             },
         };
 
@@ -366,6 +397,7 @@
                     const menuRef = ref(null);
                     const markRef = ref(null);
                     const biKbsRef = ref(null);
+                    const aiDatasetRef = ref(null);
                     const dbname = ref(mainParams.dbname);
 
                     let _rolesLoadData = false;
@@ -604,7 +636,7 @@
                         },
                     }));
                     const biKbsProps = computed(() => ({
-                        ...mainParams.bi_kbs_rel,
+                        ...mainParams.ai_kbs_rel,
                         menuType: 3,
                         dbname: dbname.value,
                         bindingValue: rolesSid.value,
@@ -614,13 +646,29 @@
                         beforeEdit: async (action, row, params) => {
                             for (let item of params.editTitles) {
                                 if (item.name == 'kbs_id') {
-                                    item.ui_mask.addWhere = "(isdel is null or isdel=0) and sid not in (select kbs_id from sys_roles_bi_kbs_rel where roles_id = '" + row["roles_id"] + "')";
+                                    item.ui_mask.addWhere = "(isdel is null or isdel=0) and sid not in (select kbs_id from sys_roles_ai_kbs_rel where roles_id = '" + row["roles_id"] + "')";
                                 }
                             }
                             return { cancel: false, row: row }
                         },
                     }));
-
+                                const aiDatasetProps = computed(() => ({
+                        ...mainParams.ai_dataset_rel,
+                        menuType: 3,
+                        dbname: dbname.value,
+                        bindingValue: rolesSid.value,
+                        afterSetTitles: async () => {
+                            await rolesLoadData();
+                        },
+                        beforeEdit: async (action, row, params) => {
+                            for (let item of params.editTitles) {
+                                if (item.name == 'dataset_id') {
+                                    item.ui_mask.addWhere = "(isdel is null or isdel=0) and sid not in (select dataset_id from sys_roles_ai_dataset_rel where roles_id = '" + row["roles_id"] + "')";
+                                }
+                            }
+                            return { cancel: false, row: row }
+                        },
+                    }));
 
                     const activeTab = ref("rolepower");
 
@@ -652,8 +700,13 @@
                         loadTitles: false,
                         roles_id: null,
                     }, {
-                        name: "aipower",
-                        label: "AI权限",
+                        name: "ai_kbs",
+                        label: "知识库",
+                        loadTitles: false,
+                        roles_id: null,
+                    }, {
+                        name: "ai_dataset",
+                        label: "数据集",
                         loadTitles: false,
                         roles_id: null,
                     }]);
@@ -662,18 +715,20 @@
                         "zh-CN": {
                             rolepower: "人员权限",
                             rolemark: "权限标识",
-                            aipower: "AI权限",
                             post: "岗位",
                             org: "部门",
-                            user: "人员"
+                            user: "人员",
+                            ai_kbs: "知识库",
+                            ai_dataset: "数据集"
                         },
                         "en": {
                             rolepower: "Personnel Permissions",
                             rolemark: "Permission Marks",
-                            aipower: "AI Permissions",
                             post: "Position",
                             org: "Department",
-                            user: "Personnel"
+                            user: "Personnel",
+                            ai_kbs: "Knowledge Base",
+                            ai_dataset: "Dataset"
                         }
                     });
 
@@ -705,13 +760,20 @@
                             }
                             tabs.value[1].loadTitles = true;
                             await mark_relRef.value.initTitles();
-                        } else if (activeTab.value == "aipower") {
+                        } else if (activeTab.value == "ai_kbs") {
                             if (tabs.value[2].loadTitles) {
                                 await loadData();
                                 return;
                             }
                             tabs.value[2].loadTitles = true;
                             await biKbsRef.value.initTitles();
+                        } else if (activeTab.value == "ai_dataset") {
+                            if (tabs.value[3].loadTitles) {
+                                await loadData();
+                                return;
+                            }
+                            tabs.value[3].loadTitles = true;
+                            await aiDatasetRef.value.initTitles();
                         }
                     }
 
@@ -758,7 +820,7 @@
                             } else {
                                 await mark_relRef.value.clear();
                             }
-                        } else if (activeTab.value == "aipower") {
+                        } else if (activeTab.value == "ai_kbs") {
                             if (tabs.value[2].roles_id === rolesSid.value) {
                                 return;
                             }
@@ -767,6 +829,16 @@
                                 await biKbsRef.value.loadData();
                             } else {
                                 await biKbsRef.value.clear();
+                            }
+                        } else if (activeTab.value == "ai_dataset") {
+                            if (tabs.value[3].roles_id === rolesSid.value) {
+                                return;
+                            }
+                            tabs.value[3].roles_id = rolesSid.value;
+                            if (rolesSid.value) {
+                                await aiDatasetRef.value.loadData();
+                            } else {
+                                await aiDatasetRef.value.clear();
                             }
                         }
                     }
@@ -799,6 +871,7 @@
                         menuRef,
                         markRef,
                         biKbsRef,
+                        aiDatasetRef,
                         rolesProps,
                         postProps,
                         orgProps,
@@ -808,6 +881,7 @@
                         menuProps,
                         markProps,
                         biKbsProps,
+                        aiDatasetProps,
                         tabs,
                         activeTab,
                         tabLabelDict,

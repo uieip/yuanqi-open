@@ -97,10 +97,10 @@ mkdocs serve     # 本地预览 http://127.0.0.1:8000
 mkdocs build     # 产物在 site/
 ```
 
-### 自动发布
+### 发布文档站
 
-仓库内置 `.github/workflows/docs.yml`：向 `main` / `master` 推送 `docs/` 相关改动时，自动构建并发布到 `gh-pages` 分支。
+代码托管在 Gitee，文档站需在本地或自有流水线构建后发布：
 
-- **GitHub Pages**：仓库 Settings → Pages，Source 选择 `gh-pages` 分支。
-- **Gitee Pages**：Gitee 镜像同步 `gh-pages` 分支后，在 Gitee 仓库的 Pages 设置中选择该分支并更新部署（Gitee Pages 需仓库公开，且可能要求实名与审核，以 Gitee 控制台提示为准）。
-- **Vercel**：导入 GitHub / Gitee 仓库，构建命令 `pip install -r requirements-docs.txt && mkdocs build`，输出目录 `site`。
+- **本地构建**：执行 `mkdocs build`，将 `site/` 上传到任意静态托管。
+- **Gitee Pages**：若仓库控制台提供 Pages 服务，按提示开启并指向构建产物（需仓库公开，且可能要求实名与审核，以 Gitee 控制台提示为准）。
+- **Vercel / 其他静态托管**：导入 Gitee 仓库，构建命令 `pip install -r requirements-docs.txt && mkdocs build`，输出目录 `site`。

@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 
 <head>
-    <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
-    <script src="/yqvue/test-theme-switch.js" defer></script>
+  <uieip type="file" value="inc" src="/scripts/yqwin_inc.txt"></uieip>
+  <script src="/yqvue/test-theme-switch.js" defer></script>
   <link rel="stylesheet" href="/yqvue/test-ui.css">
     <title>YqTmplHtmlEdit 测试</title>
     <!-- 自定义样式 -->
@@ -60,7 +60,7 @@
         .output h3 {
             margin-top: 0;
         }
-    </style>  
+    </style>
 </head>
 
 <body>
@@ -98,8 +98,8 @@
 
     <!-- 导入 YqTmplHtmlEdit 组件 -->
     <script>
-        const { createApp, ref } = Vue;
-        const { initTheme, YqTmplHtmlEdit } = YqwinPlus;
+        const { createApp, ref, computed } = Vue;
+        const { YqTmplHtmlEdit, initTheme } = YqwinPlus;
         initTheme();
 
         const app = createApp({

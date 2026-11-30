@@ -9,7 +9,7 @@
 </head>
 
 <body style="margin: 0px;">
-    <div id="editor" style="width: 100%;height:100vh;">
+    <div id="editor" style="width: 100%;height:100%;">
         <yq-file-edit :is-edit="isEdit" :file-path="filePath" :go-doc-end="goDocEnd" :runfile="runfile" :cms="cms"
             :mobile="mobile"></yq-file-edit>
     </div>
@@ -29,13 +29,10 @@
             const urlParams = new URLSearchParams(window.location.search);
             mainParams.path = urlParams.get('path') || mainParams.path;
             mainParams.mobile = urlParams.get('mobile') || mainParams.mobile;
-            console.log(mainParams);
-
-            initApp();
+            setTimeout(initApp, 500);
         }
 
         const initApp = () => {
-
             const app = createApp({
                 components: {
                     YqFileEdit

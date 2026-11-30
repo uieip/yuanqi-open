@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>问数 Agent · Demo</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --panel: #ffffff;
+            --line: #e3e8f0;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --accent-soft: #eff4ff;
+            --green: #059669;
+            --red: #dc2626;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .top {
+            padding: 18px 28px;
+            background: linear-gradient(120deg, #1e3a8a, #2563eb 60%, #4f46e5);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .top h1 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: .3px; }
+        .top .sub { opacity: .82; font-size: 12px; margin-top: 2px; }
+        .top .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag {
+            background: rgba(255,255,255,.16);
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 999px;
+            padding: 3px 11px;
+            font-size: 12px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 18px;
+            padding: 18px 28px 40px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            .layout { grid-template-columns: 1fr; padding: 14px; }
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+        }
+
+        .panel-head {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .panel-body { padding: 14px 16px; }
+
+        .muted { color: var(--muted); font-size: 12px; }
+
+        .kv { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 10px; }
+        .kv .k { color: var(--muted); }
+        .kv .v { word-break: break-all; }
+
+        .sec-title {
+            margin: 18px 0 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .metric {
+            border: 1px dashed var(--line);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            background: #fafbff;
+        }
+        .metric b { color: var(--accent); font-weight: 600; }
+
+        .table-card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+        .table-card .th {
+            background: #f8fafc;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .table-card .th .type { color: var(--muted); font-weight: 400; }
+        .field-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 5px 10px;
+            border-top: 1px dashed #eef2f7;
+            font-size: 12px;
+        }
+        .field-row .name { color: var(--text); }
+        .field-row .meta { color: var(--muted); white-space: nowrap; }
+        .mask-badge {
+            color: #b45309;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 4px;
+            padding: 0 4px;
+            font-size: 11px;
+            margin-left: 6px;
+        }
+
+        .link-line { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+        .link-line code { color: var(--accent); background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+
+        .ask { padding: 16px; }
+
+        .ask textarea {
+            width: 100%;
+            min-height: 82px;
+            resize: vertical;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            background: #fff;
+        }
+        .ask textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+
+        .examples { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+        .chip {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .15s;
+        }
+        .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+        .ask-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .ask-bar label { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; cursor: pointer; }
+        .ask-bar input[type=checkbox] { width: 15px; height: 15px; accent-color: var(--accent); }
+
+        button.primary {
+            border: 0;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 9px;
+            padding: 9px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s;
+        }
+        button.primary:hover { background: #1d4ed8; }
+        button.primary:disabled { opacity: .6; cursor: not-allowed; }
+
+        .alert {
+            margin-top: 12px;
+            border: 1px solid #fecaca;
+            background: #fef2f2;
+            color: var(--red);
+            border-radius: 9px;
+            padding: 10px 13px;
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+        .hidden { display: none !important; }
+
+        .steps { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+
+        .step .panel-head .badge {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-radius: 999px;
+            padding: 1px 9px;
+        }
+
+        pre.code {
+            margin: 0;
+            background: #0f172a;
+            color: #d7e2f5;
+            border-radius: 9px;
+            padding: 13px 15px;
+            overflow: auto;
+            font-size: 12px;
+            line-height: 1.6;
+            font-family: "Cascadia Code", Consolas, monospace;
+            max-height: 320px;
+        }
+
+        table.result {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        table.result th, table.result td {
+            border-bottom: 1px solid #eef2f7;
+            padding: 7px 10px;
+            text-align: left;
+            vertical-align: top;
+            white-space: nowrap;
+        }
+        table.result th {
+            background: #f8fafc;
+            color: var(--muted);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        table.result tr:hover td { background: #fbfdff; }
+        .scroll { max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
+
+        details.children {
+            margin: 4px 0 0;
+            font-size: 12px;
+        }
+        details.children summary { cursor: pointer; color: var(--accent); }
+
+        .answer {
+            white-space: pre-wrap;
+            background: #f7fbff;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid var(--accent);
+            border-radius: 9px;
+            padding: 14px 16px;
+            line-height: 1.85;
+        }
+
+        .trace {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .trace span {
+            font-size: 12px;
+            color: var(--muted);
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 2px 10px;
+        }
+        .trace span b { color: var(--text); font-weight: 600; }
+
+        .loading { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+        .spin {
+            width: 14px; height: 14px;
+            border: 2px solid #c7d2fe;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div>
+            <h1>问数 Agent · Demo</h1>
+            <div class="sub">需求 + 可访问数据集 → 模型生成取数计划 → 本地按计划取数 → 模型组织最终答复</div>
+        </div>
+        <div class="tags">
+            <span class="tag" id="userTag">用户：demo</span>
+            <span class="tag">不依赖 svr/meta</span>
+            <span class="tag">内置演示数据</span>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="panel">
+            <div class="panel-head">
+                <span>可访问数据集</span>
+                <span class="muted" id="datasetCount">-</span>
+            </div>
+            <div class="panel-body" id="datasetPanel">
+                <div class="muted">加载中…</div>
+            </div>
+        </aside>
+
+        <main>
+            <section class="panel ask">
+                <textarea id="question" placeholder="例如：现在有多少在职人员？各部门各有多少人？"></textarea>
+                <div class="examples" id="examples">
+                    <span class="chip">现在有多少在职人员？各部门各有多少人？</span>
+                    <span class="chip">在职人员名单和手机号</span>
+                    <span class="chip">各部门各有多少在职人员？</span>
+                </div>
+                <div class="ask-bar">
+                    <label>
+                        <input type="checkbox" id="mock" checked>
+                        离线演示模式（勾选时不调用大模型，用于本地快速验证）
+                    </label>
+                    <button class="primary" id="run">开始问数</button>
+                </div>
+                <div class="alert hidden" id="errorBox"></div>
+            </section>
+
+            <div class="steps hidden" id="steps">
+                <section class="panel step">
+                    <div class="panel-head">
+                        <span>① 语义上下文</span>
+                        <span class="badge" id="ctxBadge">-</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="muted" id="ctxText">-</div>
+                    </div>
+                </section>
+
+                <section class="panel step">
+                    <div class="panel-head">
+                        <span>② 模型返回的取数计划</span>
+                        <span class="badge" id="planBadge">-</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="muted" id="planExplain" style="margin-bottom:8px;"></div>
+                        <pre class="code" id="planCode"></pre>
+                    </div>
+                </section>
+
+                <section class="panel step">
+                    <div class="panel-head">
+                        <span>③ 按计划取数（字段白名单 + 脱敏 + 关联展开）</span>
+                        <span class="badge" id="dataBadge">-</span>
+                    </div>
+                    <div class="panel-body" id="dataPanel"></div>
+                </section>
+
+                <section class="panel step">
+                    <div class="panel-head">
+                        <span>④ 最终答复</span>
+                        <span class="badge" id="answerBadge">-</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="answer" id="answerBox"></div>
+                        <div class="trace" id="traceBox" style="margin-top:12px;"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API = '/_aiquery.html';
+        const state = { datasets: [], current: null, busy: false };
+
+        const $ = (id) => document.getElementById(id);
+
+        function esc(v) {
+            return String(v === null || v === undefined ? '' : v)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        async function apiGet(params) {
+            const qs = new URLSearchParams(params).toString();
+            const res = await fetch(API + '?' + qs, { headers: { 'Accept': 'application/json' } });
+            const body = await res.json();
+            if (body.error) throw new Error(body.info || '请求失败');
+            return body.data;
+        }
+
+        async function loadDatasets() {
+            try {
+                const list = await apiGet({ action: 'datasets' });
+                state.datasets = list || [];
+                state.current = state.datasets[0] || null;
+                $('datasetCount').textContent = state.datasets.length + ' 个';
+                renderDataset();
+                if (state.current) {
+                    $('question').value = '现在有多少在职人员？各部门各有多少人？';
+                }
+            } catch (e) {
+                $('datasetPanel').innerHTML = '<div class="alert">' + esc(e.message) + '</div>';
+            }
+        }
+
+        function renderDataset() {
+            const ds = state.current;
+            if (!ds) {
+                $('datasetPanel').innerHTML = '<div class="muted">暂无可用数据集</div>';
+                return;
+            }
+            let html = '';
+            html += '<div class="kv">';
+            html += '<div class="k">code</div><div class="v"><b>' + esc(ds.code) + '</b></div>';
+            html += '<div class="k">说明</div><div class="v">' + esc(ds.describe) + '</div>';
+            html += '<div class="k">根表</div><div class="v">' + esc(ds.root_tb) + ' @ ' + esc(ds.root_db) + '</div>';
+            html += '<div class="k">行上限</div><div class="v">' + esc(ds.max_rows) + '</div>';
+            html += '<div class="k">UI 入口</div><div class="v">' + esc(ds.func || '-') + '</div>';
+            html += '</div>';
+
+            if (ds.metrics && ds.metrics.length) {
+                html += '<div class="sec-title">指标口径</div>';
+                ds.metrics.forEach(function (m) {
+                    html += '<div class="metric"><b>' + esc(m.name) + '</b><div class="muted">' + esc(m.desc) + '</div></div>';
+                });
+            }
+
+            html += '<div class="sec-title">表与可读字段</div>';
+            (ds.tables || []).forEach(function (t) {
+                html += '<div class="table-card"><div class="th"><span>' + esc(t.name) + '</span>' +
+                    '<span class="type">' + esc(t.type) + ' · 样例 ' + esc(t.sample_rows) + ' 行</span></div>';
+                (t.fields || []).forEach(function (f) {
+                    const mask = f.mask ? '<span class="mask-badge">' + esc(f.mask) + '</span>' : '';
+                    html += '<div class="field-row"><span class="name">' + esc(f.name) +
+                        '<span class="muted"> · ' + esc(f.title) + '</span>' + mask + '</span>' +
+                        '<span class="meta">' + esc(f.type) + '</span></div>';
+                });
+                html += '</div>';
+            });
+
+            html += '<div class="sec-title">关联（links）</div>';
+            (ds.links || []).forEach(function (l) {
+                html += '<div class="link-line"><code>' + esc(l.from) + '.' + esc(l.from_port) + '</code> → ' +
+                    '<code>' + esc(l.to) + '.' + esc(l.to_port) + '</code></div>';
+            });
+
+            $('datasetPanel').innerHTML = html;
+            if (ds.remark) {
+                $('datasetPanel').insertAdjacentHTML('beforeend', '<div class="sec-title">备注</div><div class="muted">' + esc(ds.remark) + '</div>');
+            }
+        }
+
+        async function run() {
+            if (state.busy) return;
+            const question = ($('question').value || '').trim();
+            if (!question) {
+                showError('请输入问题');
+                return;
+            }
+            const code = state.current ? state.current.code : 'user_org';
+            const mock = $('mock').checked;
+
+            state.busy = true;
+            showError('');
+            $('run').disabled = true;
+            $('run').textContent = '问数中…';
+            $('steps').classList.remove('hidden');
+            $('ctxText').innerHTML = '<span class="loading"><span class="spin"></span>正在提交数据集语义与需求…</span>';
+            $('planCode').textContent = '';
+            $('planExplain').textContent = '';
+            $('dataPanel').innerHTML = '';
+            $('answerBox').textContent = '';
+            $('traceBox').innerHTML = '';
+            setBadge('ctxBadge', '-');
+            setBadge('planBadge', '-');
+            setBadge('dataBadge', '-');
+            setBadge('answerBadge', '-');
+
+            try {
+                const res = await fetch(API + '?action=ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ code: code, query: question, mock: mock })
+                });
+                const body = await res.json();
+                if (body.error) throw new Error(body.info || '问数失败');
+                render(body.data);
+            } catch (e) {
+                showError(e.message);
+                $('answerBox').textContent = '问数失败：' + e.message;
+            } finally {
+                state.busy = false;
+                $('run').disabled = false;
+                $('run').textContent = '开始问数';
+            }
+        }
+
+        function setBadge(id, text) { $(id).textContent = text; }
+
+        function render(data) {
+            const ds = state.current;
+            const trace = data.trace || {};
+
+            setBadge('ctxBadge', (trace.semantic_tables || 0) + ' 表 / ' + (trace.semantic_fields || 0) + ' 字段');
+            const tableNames = ((ds && ds.tables) || []).map(function (t) { return t.name; }).join('、');
+            $('ctxText').innerHTML = '数据集 <b>' + esc(data.code) + '</b>（' + esc(data.dataset) + '）' +
+                '<br>可读范围：' + esc(tableNames || '-') +
+                '<br>字段白名单只输出 visible=1 的字段，带 ai_mask 的字段在取数层脱敏。';
+
+            const plan = data.plan || {};
+            setBadge('planBadge', plan.group_by ? '分组统计' : '明细查询');
+            $('planExplain').textContent = (plan.explain || '') + (plan.metric ? '｜口径：' + plan.metric : '');
+            $('planCode').textContent = JSON.stringify(plan, null, 2);
+
+            renderResult(data.result || {});
+
+            setBadge('answerBadge', trace.mock ? '离线规则' : '大模型');
+            $('answerBox').textContent = data.answer || '（空答复）';
+            $('traceBox').innerHTML =
+                '<span>语义表 <b>' + (trace.semantic_tables || 0) + '</b></span>' +
+                '<span>阶段① <b>' + (trace.stage1_ms || 0) + ' ms</b></span>' +
+                '<span>取数 <b>' + (trace.query_ms || 0) + ' ms</b></span>' +
+                '<span>阶段② <b>' + (trace.stage2_ms || 0) + ' ms</b></span>' +
+                '<span>总计 <b>' + (trace.cost_ms || 0) + ' ms</b></span>' +
+                '<span>模型 <b>' + esc(trace.model || '-') + '</b></span>';
+        }
+
+        function renderResult(result) {
+            const groups = result.groups || [];
+            const rows = result.rows || [];
+            let html = '';
+
+            if (groups.length) {
+                setBadge('dataBadge', '分组 ' + groups.length + ' 项 / 共 ' + result.total + ' 行');
+                let sum = 0;
+                html += '<div class="scroll"><table class="result"><thead><tr>' +
+                    '<th>分组</th><th>名称</th><th>人数</th></tr></thead><tbody>';
+                groups.forEach(function (g) {
+                    sum += g.count;
+                    html += '<tr><td>' + esc(g.key) + '</td><td>' + esc(g.label) + '</td><td><b>' + esc(g.count) + '</b></td></tr>';
+                });
+                html += '<tr><td colspan="2"><b>合计</b></td><td><b>' + sum + '</b></td></tr>';
+                html += '</tbody></table></div>';
+                html += '<div class="muted" style="margin-top:8px;">根表 ' + esc(result.tb) +
+                    '，命中 ' + esc(result.total) + ' 行；分组名称通过 links 关联维度表回填。</div>';
+                $('dataPanel').innerHTML = html;
+                return;
+            }
+
+            setBadge('dataBadge', '第 ' + (result.page || 1) + ' 页 / 共 ' + result.total + ' 行');
+            if (!rows.length) {
+                $('dataPanel').innerHTML = '<div class="muted">没有查询到符合条件的数据。</div>';
+                return;
+            }
+
+            const cols = [];
+            rows.forEach(function (r) {
+                Object.keys(r.data || {}).forEach(function (k) {
+                    if (cols.indexOf(k) < 0) cols.push(k);
+                });
+            });
+
+            html += '<div class="scroll"><table class="result"><thead><tr>';
+            cols.forEach(function (c) { html += '<th>' + esc(c) + '</th>'; });
+            html += '<th>关联</th></tr></thead><tbody>';
+            rows.forEach(function (r) {
+                html += '<tr>';
+                cols.forEach(function (c) { html += '<td>' + esc(r.data ? r.data[c] : '') + '</td>'; });
+                const children = r.children || [];
+                if (children.length) {
+                    html += '<td><details class="children"><summary>' + children.length + ' 条关联行</summary><pre class="code" style="margin-top:6px;">' +
+                        esc(JSON.stringify(children, null, 2)) + '</pre></details></td>';
+                } else {
+                    html += '<td class="muted">-</td>';
+                }
+                html += '</tr>';
+            });
+            html += '</tbody></table></div>';
+            if (result.truncated) {
+                html += '<div class="muted" style="margin-top:8px;">' + esc(result.note || '结果已截断') + '</div>';
+            }
+            $('dataPanel').innerHTML = html;
+        }
+
+        function showError(msg) {
+            const box = $('errorBox');
+            if (!msg) {
+                box.classList.add('hidden');
+                box.textContent = '';
+                return;
+            }
+            box.classList.remove('hidden');
+            box.textContent = msg;
+        }
+
+        $('run').addEventListener('click', run);
+        $('question').addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') run();
+        });
+        $('examples').addEventListener('click', function (e) {
+            if (e.target.classList.contains('chip')) {
+                $('question').value = e.target.textContent;
+            }
+        });
+
+        loadDatasets();
+    </script>
+</body>
+
+</html>

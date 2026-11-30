@@ -20,7 +20,7 @@
         <yq-data-grid ref="mRef" v-bind="mProps"></yq-data-grid>
         <yq-data-grid ref="dRef" v-bind="dProps" style="margin-top: 10px;"></yq-data-grid>
     </div>
-     <script>
+    <script>
         const { createApp, onMounted, ref, computed } = Vue;
         const { initTheme, YqWindowApi, YqDataGrid } = YqwinPlus;
 
@@ -28,12 +28,12 @@
 
         <uieip type="tmpl" value="model.params"></uieip>
 
-                let mainParams = {
+        let mainParams = {
             m_tb: _m,
             d_tb: _d,
         };
 
-        console.log("mainParams",JSON.stringify(mainParams, null, 2));
+        console.log("mainParams", JSON.stringify(mainParams, null, 2));
 
         window.onload = function () {
             initApp();
@@ -63,7 +63,7 @@
                         editModeNo: 2,
                         editUrl: "/adp/test_model/ab_test_m-edit-wf.html?appno=" + mainParams.m_tb._appno + "&menuno=" + mainParams.m_tb._menuno,
                         editClose: false,
-
+                        setting: true,
                         afterSetTitles: async () => {
                             await dRef.value.initTitles();
                         },

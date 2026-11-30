@@ -44,8 +44,7 @@
             </yq-con-aside>
             <yq-con-main style="padding: 0;">
                 <yq-tabs v-model="activeTab" @tab-click="tabsClick" :label-dict="tabLabelDict">
-                    <yq-tab-pane label="关联文件" name="fileRel" icon="fa fa-link"
-                        style="padding-top: 4px;">
+                    <yq-tab-pane label="关联文件" name="fileRel" icon="fa fa-link" style="padding-top: 4px;">
                         <div style="height: 100%;">
                             <yq-data-grid ref="relRef" v-bind="relGridProps"></yq-data-grid>
                         </div>
@@ -92,6 +91,13 @@
                 bindingKeyId: "tb_name",
                 order: "sid",
                 titles: [{
+                    "name": "sid",
+                    "ui_title": "sid",
+                    "ui_type": 1,
+                    "ui_visible": false,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }, {
                     "name": "tb_id",
                     "ui_title": "tb_id",
                     "ui_type": 2,
@@ -167,56 +173,62 @@
             nulllink: {
                 keyId: "sid",
                 order: "",
-                titles: [
-                    {
-                        "name": "name",
-                        "ui_title": "名称",
-                        "ui_type": 2,
-                        "ui_width": 230,
-                        "ui_visible": true,
-                        "ui_readonly": false,
-                        "ui_mask": {}
-                    }, {
-                        "name": "type",
-                        "ui_title": "类型",
-                        "ui_type": 2,
-                        "ui_width": 90,
-                        "ui_visible": true,
-                        "ui_readonly": false,
-                        "ui_mask": {}
-                    }, {
-                        "name": "size",
-                        "ui_title": "大小",
-                        "ui_type": 10,
-                        "ui_width": 80,
-                        "ui_visible": true,
-                        "ui_readonly": false,
-                        "ui_mask": {}
-                    }, {
-                        "name": "complete",
-                        "ui_title": "上传完成",
-                        "ui_type": 3,
-                        "ui_width": 120,
-                        "ui_visible": true,
-                        "ui_readonly": false,
-                        "ui_mask": {}
-                    }, {
-                        "name": "c_username",
-                        "ui_title": "创建人",
-                        "ui_type": 2,
-                        "ui_width": 120,
-                        "ui_visible": true,
-                        "ui_readonly": false,
-                        "ui_mask": {}
-                    }, {
-                        "name": "createtime",
-                        "ui_title": "创建时间",
-                        "ui_type": 12,
-                        "ui_width": 140,
-                        "ui_visible": true,
-                        "ui_readonly": false,
-                        "ui_mask": {}
-                    }
+                titles: [{
+                    "name": "sid",
+                    "ui_title": "sid",
+                    "ui_type": 1,
+                    "ui_visible": false,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }, {
+                    "name": "name",
+                    "ui_title": "名称",
+                    "ui_type": 2,
+                    "ui_width": 230,
+                    "ui_visible": true,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }, {
+                    "name": "type",
+                    "ui_title": "类型",
+                    "ui_type": 2,
+                    "ui_width": 90,
+                    "ui_visible": true,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }, {
+                    "name": "size",
+                    "ui_title": "大小",
+                    "ui_type": 10,
+                    "ui_width": 80,
+                    "ui_visible": true,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }, {
+                    "name": "complete",
+                    "ui_title": "上传完成",
+                    "ui_type": 3,
+                    "ui_width": 120,
+                    "ui_visible": true,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }, {
+                    "name": "c_username",
+                    "ui_title": "创建人",
+                    "ui_type": 2,
+                    "ui_width": 120,
+                    "ui_visible": true,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }, {
+                    "name": "createtime",
+                    "ui_title": "创建时间",
+                    "ui_type": 12,
+                    "ui_width": 140,
+                    "ui_visible": true,
+                    "ui_readonly": false,
+                    "ui_mask": {}
+                }
                 ],
                 loadData: false,
                 showMenu: false,
@@ -224,7 +236,7 @@
                 pageSize: 20,
                 isSimple: true,
                 isSeek: false,
-                loadTitles: true, //是否加载标题
+                loadTitles: true,
             }
         };
 
@@ -321,6 +333,7 @@
                         rows: file_rel_rows.value,
                         pagination: false,
                         border: true,
+                        resizable: true,
                     }));
 
                     const relGridProps = computed(() => ({

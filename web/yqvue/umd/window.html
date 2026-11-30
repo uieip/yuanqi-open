@@ -98,7 +98,7 @@
   </div>
 
   <script>
-    const { createApp, ref, computed, h } = Vue;
+    const { createApp, ref, computed, h, markRaw } = Vue;
     const { initTheme, YqDialog, YqWindowApi, YqAttr } = YqwinPlus;
     const { ElButton } = ElementPlus;
     initTheme();
@@ -276,6 +276,7 @@
     app.component('yq-dialog', YqDialog)
     const mountedApp = app.mount('#app')
     console.log('Vue应用挂载成功:', mountedApp)
+
   </script>
 
 </body>
