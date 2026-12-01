@@ -358,6 +358,25 @@
       "system": false
     },
     {
+      "name": "服务管理",
+      "path": "svradmin",
+      "file": "document/服务管理/概述.md",
+      "system": false,
+      "subs": [
+        {
+          "name": "DNS管理",
+          "path": "svradmin-dns",
+          "file": "document/服务管理/DNS管理.md",
+          "system": false
+        },
+        {
+          "name": "Nginx管理",
+          "path": "svradmin-nginx",
+          "file": "document/服务管理/Nginx管理.md"
+        }
+      ]
+    },
+    {
       "name": "demo-html",
       "path": "demo",
       "file": "document/demo.htmls",
