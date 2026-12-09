@@ -12,7 +12,7 @@
 - **主仓库**：Gitee <https://gitee.com/uieip/yuanqi-open>（Issue、Pull Request 与发行版均在此维护）
 - **当前版本**：v1.0（2026-10-06）　**许可证**：MIT　**文档源码**：[docs/](docs/)
 
-> **发布内容**：本仓库提供 Windows x64 可执行程序、Web 应用与组件资源、示例数据库和文档，不包含 Go 服务端源码，也无需在本地编译服务端。
+> **发布内容**：本仓库提供 Windows x64 和 Linux AMD64 可执行程序、Web 应用与组件资源、示例数据库和文档，不包含 Go 服务端源码，也无需在本地编译服务端。
 
 ## 界面预览
 
@@ -30,17 +30,32 @@
 
 ### 1. 启动服务
 
-运行环境为 Windows 10/11 或 Windows Server（x64）。基础运行**无需安装 Go、Node.js、数据库或 Web 服务器**。
+运行环境为 Windows 10/11、Windows Server（x64）或 Linux（AMD64）。基础运行**无需安装 Go、Node.js、数据库或 Web 服务器**。
+
+**Windows 平台：**
 
 ```powershell
-git clone https://gitee.com/uieip/yuanqi-open.git D:\Spring\yuanqi-open\gitee
-Set-Location D:\Spring\yuanqi-open\gitee
+git clone https://gitee.com/uieip/yuanqi-open.git D:\Spring\yuanqi-open
+Set-Location D:\Spring\yuanqi-open
 .\uieip-windows.exe
 ```
 
-服务默认监听 `8011` 端口，在前台运行时按 `Ctrl + C` 停止。也可以下载 Release 压缩包，解压后双击 `uieip-windows.exe`。
+也可以下载 Release 压缩包，解压后双击 `uieip-windows.exe`。
 
-> **注意安装路径**：当前 `config.json` 的站点、数据库与文件柜路径指向 `D:\Spring\yuanqi-open\gitee`。安装到其他目录时，请先修改配置中所有相关绝对路径，再启动服务；详见[换目录说明](docs/getting-started.md#换目录)。
+**Linux 平台：**
+
+```bash
+git clone https://gitee.com/uieip/yuanqi-open.git /home/yuanqi-open/gitee
+cd /home/yuanqi-open/gitee
+chmod +x uieip-linux-amd
+./uieip-linux-amd
+```
+
+服务默认监听 `8011` 端口，在前台运行时按 `Ctrl + C` 停止。
+
+> **配置文件说明**：不同操作系统使用不同的配置文件。`config_sqlite.json` 对应 Windows 平台（路径为 Windows 格式），`config_sqlite_linux.json` 对应 Linux 平台（路径为 Linux 格式）。启动时通过 `-c` 参数指定配置文件；未指定时将自动尝试加载同目录下的配置。
+>
+> **注意安装路径**：默认配置的站点、数据库与文件柜路径指向各自系统下的默认目录。安装到其他目录时，请先修改配置中所有相关绝对路径，再启动服务；详见[换目录说明](docs/getting-started.md#换目录)。
 
 ### 2. 登录与访问
 
@@ -101,7 +116,10 @@ SQLite（data/yqbase.sqlite） + 本地文件柜（files/）
 ```text
 yuanqi-open/
 ├─ uieip-windows.exe       # Windows x64 服务主程序
-├─ config.json             # 端口、站点、数据库、文件、日志、AI、SSO 等配置
+├─ uieip-linux-amd         # Linux AMD64 服务主程序
+├─ config_sqlite.json      # Windows 平台配置（SQLite，Windows 路径格式）
+├─ config_sqlite_linux.json # Linux 平台配置（SQLite，Linux 路径格式）
+├─ config.json             # 默认配置
 ├─ data/
 │  └─ yqbase.sqlite        # 系统数据库：模型、用户、权限、流程、CMS 等
 ├─ files/                  # 文件柜元数据（filedb.sqlite）与归档文件
@@ -122,11 +140,11 @@ yuanqi-open/
 
 ## 当前发布包与正式版
 
-> **跨平台说明**：后台服务基于 Golang 开发，具备良好的跨平台运行能力，可部署于 Windows、Linux、macOS 等主流操作系统。Open 版本目前仅提供 Windows 发布包；如需测试 Linux 或 macOS 版本，请联系作者获取。后续版本将同步提供 Windows、Linux 和 macOS 发布包。
+> **跨平台说明**：后台服务基于 Golang 开发，具备良好的跨平台运行能力，可部署于 Windows、Linux、macOS 等主流操作系统。Open 版本已提供 Windows x64 和 Linux AMD64 发布包；如需 macOS 版本，请联系作者获取。后续版本将继续扩展支持更多平台。
 
 | 对比项 | 当前发布包 | 正式版 |
 | --- | --- | --- |
-| 操作系统 | Windows x64 | Windows / Linux / macOS 等 |
+| 操作系统 | Windows x64 / Linux AMD64 | Windows / Linux / macOS 等 |
 | 数据库 | SQLite | SQLite、PostgreSQL、KingbaseES；持续适配 MySQL、openGauss、GaussDB、OceanBase、TiDB |
 | 部署 | 单文件、解压即用 | 服务化、容器化 |
 | 适用场景 | 学习体验、原型验证、中小企业轻量应用 | 生产环境、企业级应用、国产化环境 |

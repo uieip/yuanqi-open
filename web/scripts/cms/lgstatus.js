@@ -1,4 +1,4 @@
-const tongji_show = false;   // 是否显示统计信息
+const tongji_show = true;   // 是否显示统计信息
 const tongji_name = "";
 let tongji_url = "http://localhost:8011/";
 const tongji_blackicon = "/images/userdemo.png";

@@ -161,7 +161,7 @@
         {
           "name": "ECMAScript 5.1",
           "path": "jsvm-base",
-          "file": "document/脚本语言/ecmascript5.1.md"
+          "file": "document/脚本语言/ECMAScript5.1.md"
         },
         {
           "name": "模型",
@@ -264,19 +264,19 @@
         {
           "name": "目标管理",
           "path": "mbo",
-          "file": "document/笔记/bi/目标管理.md",
+          "file": "document/笔记/BI/目标管理.md",
           "system": true
         },
         {
           "name": "ESG",
           "path": "esg",
-          "file": "document/笔记/bi/esg.md",
+          "file": "document/笔记/BI/ESG.md",
           "system": true
         },
         {
           "name": "商务智能(BI)、数据仓库（DW）",
           "path": "bi",
-          "file": "document/笔记/bi/bi.md",
+          "file": "document/笔记/BI/BI.md",
           "system": true
         }
       ]

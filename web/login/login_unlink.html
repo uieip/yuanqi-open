@@ -5,16 +5,52 @@
 
 <head>
     <uieip type="file" value="inc" src="/cms/inc/pc_head_inc.html"></uieip>
-    <title>登录</title>
+    <title>第三方账号解绑</title>
+    <style>
+        .unlink-panel {
+            margin-top: 80px;
+        }
+        .unlink-status {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .unlink-loading .spinner {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            border: 3px solid #ddd;
+            border-top-color: #07c160;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+        .unlink-success .glyphicon { color: #07c160; font-size: 48px; margin-bottom: 16px; }
+        .unlink-failed .glyphicon { color: #e74c3c; font-size: 48px; margin-bottom: 16px; }
+        .unlink-status h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+        .unlink-status p { margin: 0 0 20px; color: #666; }
+        .unlink-status .btn-back {
+            display: inline-block;
+            padding: 8px 24px;
+            font-size: 14px;
+            border: 1px solid #1677ff;
+            border-radius: 4px;
+            background: #fff;
+            color: #1677ff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .unlink-status .btn-back:hover { background: #e6f4ff; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
 </head>
 
 <body>
     <uieip type="file" value="exec" src="/cms/inc/pc_topmenu_exec.html"></uieip>
     <div class="container">
-        <div class="row" style="margin-top:100px">
-            <div class="col-md-offset-4 col-md-4 col-md-offset-3 col-md-5" style="padding: 30px;">
+        <div class="row unlink-panel">
+            <div class="col-md-offset-3 col-md-6">
                 <div class="panel panel-default">
-                    <div class="panel-heading">第三方登录删除关联</div>
+                    <div class="panel-heading">第三方账号解绑</div>
                     <div class="panel-body">
                         <div id="login_info"></div>
                     </div>
@@ -24,37 +60,57 @@
     </div>
     <uieip type="file" value="inc" src="/cms/inc/pc_footer_inc.html"></uieip>
     <script>
-        var login_info;
         init();
 
         async function init() {
             const urlParams = new URLSearchParams(window.location.search);
-            let backurl = urlParams.get('backurl') || '';
-            if (backurl === '') {
-                backurl = "/";
-            }
+            const backurl = urlParams.get('backurl') || '/login/index.html';
+            const link_type = urlParams.get('type') || 'weixin';
+            const loginInfo = document.getElementById("login_info");
 
-            let link_type = urlParams.get('type') || 'weixin';
-            if (link_type === null) {
-                link_type = "weixin";
-            }
+            // 显示 loading
+            loginInfo.innerHTML = '<div class="unlink-status unlink-loading"><div class="spinner"></div><h3>正在解除绑定...</h3></div>';
 
-            let formData = new FormData();
-            formData.append('action', 'thirdunlink');
-            formData.append('type', link_type);
+            try {
+                let formData = new FormData();
+                formData.append('action', 'thirdunlink');
+                formData.append('type', link_type);
 
-            const response = await fetch('/_login.html', {
-                method: 'POST',
-                body: formData
-            });
-            const data = await response.json();
+                const response = await fetch('/_login.html', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
 
-            console.log(data);
+                console.log("thirdunlink result:", data);
 
-            if (data.error === 0) {
-                top.location.href = backurl;
-            } else {
-                document.getElementById("login_info").innerHTML = "登录失败，" + data.info;
+                if (data.error === 0) {
+                    loginInfo.innerHTML =
+                        '<div class="unlink-status unlink-success">' +
+                        '<span class="glyphicon glyphicon-ok"></span>' +
+                        '<h3>解绑成功</h3>' +
+                        '<p>您已成功解除第三方账号绑定</p>' +
+                        '<button type="button" class="btn-back" onclick="top.location.href=\'' + backurl + '\'">返回</button>' +
+                        '</div>';
+                    // 2 秒后自动跳转
+                    setTimeout(function() { top.location.href = backurl; }, 2000);
+                } else {
+                    loginInfo.innerHTML =
+                        '<div class="unlink-status unlink-failed">' +
+                        '<span class="glyphicon glyphicon-remove-circle"></span>' +
+                        '<h3>解绑失败</h3>' +
+                        '<p>' + (data.info || '未知错误') + '</p>' +
+                        '<button type="button" class="btn-back" onclick="top.location.href=\'' + backurl + '\'">返回</button>' +
+                        '</div>';
+                }
+            } catch (e) {
+                loginInfo.innerHTML =
+                    '<div class="unlink-status unlink-failed">' +
+                    '<span class="glyphicon glyphicon-warning-sign"></span>' +
+                    '<h3>请求异常</h3>' +
+                    '<p>' + e.message + '</p>' +
+                    '<button type="button" class="btn-back" onclick="top.location.href=\'' + backurl + '\'">返回</button>' +
+                    '</div>';
             }
         }
     </script>

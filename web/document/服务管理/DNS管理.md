@@ -70,12 +70,12 @@ DNS 配置是一个 JSON 文件，结构如下：
       "sub": [
         {
           "dnstype": "A",
-          "name": "yq",
+          "name": "@",
           "value": ["115.190.25.126"]
         },
         {
           "dnstype": "A",
-          "name": "a",
+          "name": "www",
           "value": ["115.190.25.126"]
         }
       ]
@@ -86,7 +86,7 @@ DNS 配置是一个 JSON 文件，结构如下：
         {
           "dnstype": "MX",
           "name": "mx.yq",
-          "value": ["10 mail.baidu.com.", "20 backup-mail.baidu.com."]
+          "value": ["10 mail.uieip.com.", "20 backup-mail.uieip.com."]
         }
       ]
     }
@@ -108,11 +108,12 @@ DNS 配置是一个 JSON 文件，结构如下：
 解析时会把 `name` 与 `domain` 拼接成完整域名并补上结尾的点，例如：
 
 ```text
-name = yq      domain = uieip.com   →   yq.uieip.com.
+name = @      domain = uieip.com   →   uieip.com.
+name = www      domain = uieip.com   →   www.uieip.com.
 name = mx.yq   domain = yqeip.com   →   mx.yq.yqeip.com.
 ```
-
-`MX` 的值格式为 `优先级 邮件服务器域名.`，例如 `10 mail.baidu.com.`。
+- @ 代表示根域名，直接使用 domain。
+- `MX` 的值格式为 `优先级 邮件服务器域名.`，例如 `10 mail.uieip.com.`。
 
 ## 四、操作流程
 
@@ -220,3 +221,9 @@ Windows 路径示例：
 | MX 不生效 | 确认值格式为 `优先级 域名.`，例如 `10 mail.example.com.` |
 
 > 安全提示：内置 DNS 为 UDP 权威服务，本身不带访问控制。请只在对内网/可信网络开放的地址上启用，避免将 53 端口直接暴露到公网。
+
+- linux 53 系统中53需要确认端口未被其他服务占用，如占用则需要先关闭其他服务或修改端口。
+- 在服务器上测试DNS解析是否生效
+```bash
+nslookup www.uieip.com 127.0.0.1
+```

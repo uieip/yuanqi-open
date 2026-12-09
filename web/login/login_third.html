@@ -69,12 +69,7 @@
                 body: formData
             });
             const data = await response.json();
-
-            console.log(data);
-
-            // 客户端（Electron/Tauri）以 iframe 嵌入本页：通过 postMessage 把登录结果
-            // （含服务端会话 ssid 与签名密钥 sessionKey）回传父窗口，由客户端完成登录态写入。
-            // 网页版（顶层窗口）保持原有跳转行为不变。
+            
             if (window.parent && window.parent !== window) {
                 const ssidMatch = document.cookie.match(/(?:^|;\s*)ssid=([^;]+)/);
                 window.parent.postMessage({
@@ -85,7 +80,7 @@
                     url: data.url,
                     ssid: ssidMatch ? ssidMatch[1] : ''
                 }, '*');
-                return;
+                //return;
             }
 
             if (data.error === 0) {

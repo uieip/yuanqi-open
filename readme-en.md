@@ -12,7 +12,7 @@ English | [中文](README.md)
 - **Primary repository**: Gitee <https://gitee.com/uieip/yuanqi-open> (issues, pull requests, and releases)
 - **Current version**: v1.0 (2026-10-06)　**License**: MIT　**Documentation sources**: [docs/](docs/)
 
-> **What this repository contains**: a Windows x64 executable, web applications and component assets, sample databases, and documentation. It does not contain the Go server source code, and no local server build is required.
+> **What this repository contains**: Windows x64 and Linux AMD64 executables, web applications and component assets, sample databases, and documentation. It does not contain the Go server source code, and no local server build is required.
 
 ## Screenshots
 
@@ -30,17 +30,32 @@ These screenshots were captured from the release package running on Windows with
 
 ### 1. Start the service
 
-The package runs on Windows 10/11 or Windows Server (x64). The basic setup **requires no Go, Node.js, database, or web server installation**.
+The package runs on Windows 10/11, Windows Server (x64), or Linux (AMD64). The basic setup **requires no Go, Node.js, database, or web server installation**.
+
+**Windows platform:**
 
 ```powershell
-git clone https://gitee.com/uieip/yuanqi-open.git D:\Spring\yuanqi-open\gitee
-Set-Location D:\Spring\yuanqi-open\gitee
+git clone https://gitee.com/uieip/yuanqi-open.git D:\Spring\yuanqi-open
+Set-Location D:\Spring\yuanqi-open
 .\uieip-windows.exe
 ```
 
-The service listens on port `8011` by default. Press `Ctrl + C` to stop it when running in the foreground. You can also download the Release archive, extract it, and double-click `uieip-windows.exe`.
+You can also download the Release archive, extract it, and double-click `uieip-windows.exe`.
 
-> **Installation path**: the site, database, and file-cabinet paths in the current `config.json` point to `D:\Spring\yuanqi-open\gitee`. If you install the package elsewhere, update all related absolute paths before starting the service. See [Changing directories](docs/getting-started.md#换目录).
+**Linux platform:**
+
+```bash
+git clone https://gitee.com/uieip/yuanqi-open.git /home/yuanqi-open/gitee
+cd /home/yuanqi-open/gitee
+chmod +x uieip-linux-amd
+./uieip-linux-amd
+```
+
+The service listens on port `8011` by default. Press `Ctrl + C` to stop it when running in the foreground.
+
+> **Configuration files**: Different operating systems use different configuration files. `config_sqlite.json` is for Windows (with Windows-style paths), and `config_sqlite_linux.json` is for Linux (with Linux-style paths). Use the `-c` flag to specify a config file when starting; if omitted, the service auto-loads a config from the current directory.
+>
+> **Installation path**: The default configs point site, database, and file-cabinet paths to platform-specific directories. If you install the package elsewhere, update all absolute paths in the relevant config before starting the service. See [Changing directories](docs/getting-started.md#换目录).
 
 ### 2. Sign in and explore
 
@@ -101,7 +116,10 @@ The basic setup uses only the bundled SQLite database and local file cabinet. Re
 ```text
 yuanqi-open/
 ├─ uieip-windows.exe       # Windows x64 service binary
-├─ config.json             # Port, site, database, file, logging, AI, SSO, and other settings
+├─ uieip-linux-amd         # Linux AMD64 service binary
+├─ config_sqlite.json      # Windows config (SQLite, Windows-style paths)
+├─ config_sqlite_linux.json # Linux config (SQLite, Linux-style paths)
+├─ config.json             # Default configuration
 ├─ data/
 │  └─ yqbase.sqlite        # System database: models, users, permissions, workflows, CMS, etc.
 ├─ files/                  # File-cabinet metadata (filedb.sqlite) and archived files
@@ -122,11 +140,11 @@ yuanqi-open/
 
 ## This release vs the official edition
 
-> **Cross-platform availability**: The backend service is written in Go and designed for cross-platform deployment on major operating systems, including Windows, Linux, and macOS. The Open edition currently provides only a Windows package. To obtain a Linux or macOS build for testing, please contact the author. Future releases will provide Windows, Linux, and macOS packages together.
+> **Cross-platform availability**: The backend service is written in Go and designed for cross-platform deployment on major operating systems, including Windows, Linux, and macOS. The Open edition currently provides Windows x64 and Linux AMD64 packages. To obtain a macOS build, please contact the author. Future releases will continue to expand platform support.
 
 | Item | This release | Official edition |
 | --- | --- | --- |
-| OS | Windows x64 | Windows / Linux / macOS and others |
+| OS | Windows x64 / Linux AMD64 | Windows / Linux / macOS and others |
 | Database | SQLite | SQLite, PostgreSQL, KingbaseES; MySQL, openGauss, GaussDB, OceanBase, and TiDB being adapted |
 | Deployment | Single binary, ready after extraction | Service-based and containerized |
 | Use cases | Learning, prototyping, and lightweight SMB applications | Production, enterprise, and domestic/localized environments |

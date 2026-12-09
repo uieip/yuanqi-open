@@ -127,6 +127,70 @@
             color: #333;
         }
 
+        /* 微信绑定行优化样式 */
+        .wechat-binding {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wechat-binding img.wechat-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f0f0f0;
+        }
+
+        .wechat-binding .wechat-nickname {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .wechat-binding .btn-unlink {
+            margin-left: auto;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #e74c3c;
+            background: #fff;
+            border: 1px solid #e74c3c;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .wechat-binding .btn-unlink:hover:not(:disabled) {
+            background: #fef0f0;
+        }
+
+        .wechat-binding .btn-unlink:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .wechat-binding .unlink-spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 4px;
+            border: 2px solid #e74c3c;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: unlink-spin 0.6s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes unlink-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .wechat-binding .link-status {
+            font-size: 14px;
+            color: #999;
+        }
+
         /* 手机端 */
         @media (max-width: 767px) {
             .container.inner-info {
@@ -216,33 +280,96 @@
     </script>
 
     <script>
+        var _unlinkLoading = false;
+
         get_link_weixin();
         async function get_link_weixin() {
-            let formData = new FormData();
-            formData.append('action', 'thirdlinkinfo');
-            formData.append('type', 'weixin');
-
-            const response = await fetch('/_login.html', {
-                method: 'POST',
-                body: formData
-            });
-            const data = await response.json();
-
-            console.log("get_link_weixin:", data);
-
             let link_weixin = "";
-            if (data.error == 0) {
-                link_weixin = "<span>" + data.row.nickname + "</span>";
-                link_weixin += "<img src=\"" + data.row.image_url + "\"  style=\"width: 30px;height: 30px;\"></img>";
-                link_weixin += "<a href=\"javascript:third_unlink('weixin');\" class=\"glyphicon glyphicon-remove\"></a>";
-            } else if (data.error == 1) {
-                link_weixin = "<a href=\"javascript:third_link('weixin');\">微信登录关联</a>";
-            } else {
-                link_weixin = data.info + "[" + data.info + "]"
+            try {
+                let formData = new FormData();
+                formData.append('action', 'thirdlinkinfo');
+                formData.append('type', 'weixin');
+
+                const response = await fetch('/_login.html', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                console.log("get_link_weixin:", data);
+
+                if (data.error == 0) {
+                    // 已绑定：显示头像 + 昵称 + 解除绑定按钮
+                    link_weixin = '<div class="wechat-binding">';
+                    link_weixin += '<img class="wechat-avatar" src="' + (data.row.image_url || '/images/wechat.png') + '" onerror="this.style.display=\'none\'" />';
+                    link_weixin += '<span class="wechat-nickname">' + (data.row.nickname || '已绑定') + '</span>';
+                    link_weixin += '<button type="button" id="btn_unlink_weixin" class="btn-unlink" onclick="third_unlink_with_confirm(\'weixin\')">解除绑定</button>';
+                    link_weixin += '</div>';
+                } else if (data.error == 1) {
+                    // 未绑定：显示关联入口
+                    link_weixin = '<a href="javascript:third_link(\'weixin\');">微信登录关联</a>';
+                } else {
+                    link_weixin = '<span class="link-status">' + data.info + '</span>';
+                }
+            } catch (e) {
+                link_weixin = '<span class="link-status">加载失败</span>';
+                console.error("get_link_weixin error:", e);
             }
 
             console.log("link_weixin:", link_weixin);
             document.getElementById("link_weixin").innerHTML = link_weixin;
+        }
+
+        // 带确认弹窗的解绑流程
+        async function third_unlink_with_confirm(link_type) {
+            if (_unlinkLoading) return;
+
+            if (!confirm('确定要解除当前账号的微信绑定吗？\n解除后将无法使用微信扫码登录。')) {
+                return;
+            }
+
+            _unlinkLoading = true;
+            var btn = document.getElementById("btn_unlink_weixin");
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="unlink-spinner"></span>解除中...';
+            }
+
+            try {
+                let formData = new FormData();
+                formData.append('action', 'thirdunlink');
+                formData.append('type', link_type);
+
+                const response = await fetch('/_login.html', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                console.log("third_unlink:", data);
+
+                if (data.error === 0) {
+                    alert('微信绑定已解除');
+                    // 刷新绑定显示
+                    get_link_weixin();
+                    // 触发页面布局重算
+                    setTimeout(onresize, 100);
+                } else {
+                    alert('解除绑定失败：' + (data.info || '未知错误'));
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '解除绑定';
+                    }
+                }
+            } catch (e) {
+                alert('解除绑定请求异常：' + e.message);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '解除绑定';
+                }
+            } finally {
+                _unlinkLoading = false;
+            }
         }
     </script>
 

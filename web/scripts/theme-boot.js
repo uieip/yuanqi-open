@@ -4,7 +4,7 @@
  * 并注入临界底色（theme.css 经 JS 模块注入，就绪前用内联样式防止白闪/黑闪）。
  * 运行时切换主题由 theme.ts applyTheme() 同步更新 #yq-theme-boot。 */
 (function () {
-  var mode = 'dark'
+  var mode = 'system'
   try {
     var saved = localStorage.getItem('yq-theme-mode')
     if (saved === 'dark' || saved === 'blue' || saved === 'light' || saved === 'system') mode = saved

@@ -2,7 +2,7 @@
     "websvr": {
         "webtype": "sso",
         "addr": "8011",
-        "webpath": "D:\\Spring\\yuanqi-open\\gitee\\web",
+        "webpath": "/home/yuanqi-open/web",
         "debug": true,
         "timeout": 2000,
         "cachetime": 60,
@@ -11,7 +11,7 @@
         "host": "user.yqsite.com",
         "cms": "www",
         "zip": false,
-        "funcpath": "D:\\Spring\\yuanqi-open\\gitee\\web\\svrfunc",
+        "funcpath": "/home/yuanqi-open/web/svrfunc",
         "proxyurl": ""
     },
     "appauth": {
@@ -44,7 +44,7 @@
         "lifeTime": 30
     },
     "log": {
-        "path": "D:\\Spring\\logfile",
+        "path": "/home/logfile",
         "level": 0,
         "write": true
     },
@@ -56,7 +56,7 @@
         "yqbase": {
             "dbType": "sqlite",
             "describe": "sqlite数据库",
-            "connStr": "D:\\Spring\\yuanqi-open\\gitee\\data\\yqbase.sqlite"
+            "connStr": "/home/yuanqi-open/data/yqbase.sqlite"
         }
     },
     "file": {
@@ -66,9 +66,9 @@
         "sqlite": {
             "describe": "sqlite数据库",
             "dbType": "sqlite",
-            "connStr": "D:\\Spring\\yuanqi-open\\gitee\\files\\filedb.sqlite",
+            "connStr": "/home/yuanqi-open/files/filedb.sqlite",
             "fsType": "local",
-            "fsPath": "D:\\Spring\\yuanqi-open\\gitee\\files\\"
+            "fsPath": "/home/yuanqi-open/files"
         }
     },
     "power": {
@@ -76,8 +76,8 @@
         "sso": {
             "status": false,
             "url": "https://sso.uieip.com",
-            "appid": "c857e34765c71cd56f443b3811a52d3c",
-            "corpsecret": "yq-75ec54b10047431a5a8e5053cbe869be"
+            "appid": "***",
+            "corpsecret": "***"
         },
         "admin": [
             "22bd7aed-f114-4c59-9590-204e7d563245",
@@ -87,20 +87,20 @@
             "weixin": [
                 {
                     "describe": "微信中",
-                    "appid": "wx7b36fdbf11b180fc",
-                    "secret": "c07279a0408392ce465793d046efb9f5"
+                    "appid": "***",
+                    "secret": "***"
                 },
                 {
                     "describe": "网页中",
-                    "appid": "wx2065a6a876ee14cd",
-                    "secret": "bc39bd648c5bf63a83ccbebdf1d7098a"
+                    "appid": "***",
+                    "secret": "***"
                 }
             ]
         },
         "verif": {
             "check": false,
             "day": 10,
-            "secret_key": "1234567890",
+            "secret_key": "***",
             "email": {
                 "t1": {
                     "describe": "登录",
@@ -131,11 +131,11 @@
     },
     "svradmin": {
         "dns": {
-            "path": "D:\\Spring\\yuanqi-open\\gitee\\yqdns.json",
+            "path": "/home/yuanqi-open/yqdns.json",
             "status": false
         },
         "nginx": {
-            "path": "D:\\soft\\nginx"
+            "path": "/etc/nginx"
         },
         "nsq": {
             "lookupaddr": "127.0.0.1:4161",
@@ -145,7 +145,7 @@
                 "host": "smtpdm.aliyun.com",
                 "port": 80,
                 "username": "webmaster@web.net",
-                "password": "***",
+                "password": "se098ditzw",
                 "from": "webmaster@web.net"
             },
             "sms": {
@@ -157,7 +157,7 @@
                     "sign_name": "远齐"
                 },
                 "tencent": {
-                    "app_id": "***",
+                    "app_id": "1257053048",
                     "secret_id": "***",
                     "secret_key": "***",
                     "sign_name": "远齐",
@@ -184,8 +184,8 @@
     },
     "ai": {
         "status": false,
-        "store": "D:\\Spring\\logfile\\sessions",
-        "workspace": "D:\\Spring\\logfile\\workspace",
+        "store": "/home/logfile\\sessions",
+        "workspace": "/home/logfile\\workspace",
         "model_default": "deepseek",
         "model": {
             "deepseek": {
