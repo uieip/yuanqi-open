@@ -46,7 +46,7 @@ Set-Location D:\Spring\yuanqi-open
 
 ```bash
 git clone https://gitee.com/uieip/yuanqi-open.git /home/yuanqi-open/gitee
-cd /home/yuanqi-open/gitee
+cd /home/yuanqi-open
 chmod +x uieip-linux-amd
 ./uieip-linux-amd
 ```

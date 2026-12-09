@@ -46,7 +46,7 @@ You can also download the Release archive, extract it, and double-click `uieip-w
 
 ```bash
 git clone https://gitee.com/uieip/yuanqi-open.git /home/yuanqi-open/gitee
-cd /home/yuanqi-open/gitee
+cd /home/yuanqi-open
 chmod +x uieip-linux-amd
 ./uieip-linux-amd
 ```
